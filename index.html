@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+l<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17120f">
@@ -65,6 +65,13 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:30px}
 .lang{margin-left:auto;display:flex;background:#00000055;border:1px solid #f4a30044;border-radius:99px;padding:3px}.lang button{padding:5px 13px;border-radius:99px;font-size:13px;font-weight:600;color:#e9d6b0}.lang button.on{background:var(--gold);color:#1f1300}
 .sl{display:inline-flex;margin-top:18px;background:#00000066;border:1px solid #f4a30055;border-radius:99px;padding:3px}.sl button{padding:6px 18px;border-radius:99px;font-size:13.5px;font-weight:600;color:#e9d6b0}.sl button.on{background:var(--gold);color:#1f1300}
 html[lang=hi] .wl{letter-spacing:.06em;text-transform:none;font-size:15px}html[lang=hi] .frame h1{letter-spacing:.02em}
+#adm{z-index:70}.box.wide{width:min(920px,100%)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.btn.sm{padding:7px 14px;font-size:13px}.f{display:grid;gap:4px}
+#admTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#admTabs button{border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:500}#admTabs button.on{background:var(--mar);color:var(--gold2)}
+.tbl{overflow-x:auto}.tbl table{width:100%;border-collapse:collapse;font-size:13.5px}.tbl td,.tbl th{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.ok{color:#1f8f4e;font-weight:600}.no{color:#b3261e;font-weight:600}.mut{color:var(--mut);font-size:13px}.dot{background:#b3261e;color:#fff;border-radius:99px;font-size:11px;padding:0 6px;margin-left:5px}
+.pick{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper)}.pick label{display:block;padding:4px 0;font-size:14px}
+.nc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer}.nc p{white-space:pre-wrap;margin:6px 0}.chips{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px}.chips span{background:#f4a30022;border-radius:99px;padding:2px 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:#17120f;color:#fff;border-left:4px solid var(--gold);padding:10px 16px;border-radius:10px;z-index:90;display:none;max-width:90vw;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style></head><body>
 
@@ -98,7 +105,7 @@ html[lang=hi] .wl{letter-spacing:.06em;text-transform:none;font-size:15px}html[l
   </div>
   <h3 class="sec" data-i="notices"></h3>
   <div class="notice" data-i="nonotice"></div>
-  <footer>© <span data-i="brand"></span> • <span data-i="loc"></span></footer>
+  <footer>© <span data-i="brand"></span> • <span data-i="loc"></span> &bull; <a href="#" id="admLink" style="color:inherit">Admin</a></footer>
  </section>
 
  <section class="scr" id="s-mem">
@@ -115,6 +122,8 @@ html[lang=hi] .wl{letter-spacing:.06em;text-transform:none;font-size:15px}html[l
 
 <nav><button class="on" data-go="home"><i>🏠</i><span data-i="home"></span></button><button data-go="mem"><i>👥</i><span data-i="members"></span></button><button data-go="pres"><i>🙏</i><span data-i="pres"></span></button><button data-join><i>💬</i><span data-i="joinS"></span></button></nav>
 
+<div class="sheet" id="adm"><div class="box wide" role="dialog" aria-modal="true"><div class="row"><h3 style="color:var(--mar)">Admin console</h3><button class="btn g sm" id="admX">Close</button></div><div id="admTabs"></div><div id="admBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="sh"><div class="box" role="dialog" aria-modal="true"><h3 data-i="join" style="color:var(--mar);font-size:22px"></h3><div id="jb"></div></div></div>
 
 <script>
@@ -124,16 +133,14 @@ const PRESIDENT={photo:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
  name:{en:'Umesh Chavan',hi:'उमेश चव्हाण'},
  bio:{en:'Founder & President of Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization. Yuva Adhyaksh (Youth President) of Bahujan Vikas Aaghadi.',hi:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था के संस्थापक व अध्यक्ष। बहुजन विकास आघाडी के युवा अध्यक्ष।'},
  extra:{en:'',hi:''}};
-const MEMBERS=[ /* {name:{en,hi},des:{en,hi},area:{en,hi},id:'MG-0001',photo:''} */
- {name:{en:'Member Name 1',hi:'सदस्य का नाम 1'},des:{en:'Secretary',hi:'सचिव'},area:{en:'Nalasopara (E)',hi:'नालासोपारा (पूर्व)'},id:'MG-0001',photo:''},
- {name:{en:'Member Name 2',hi:'सदस्य का नाम 2'},des:{en:'Member',hi:'सदस्य'},area:{en:'Nalasopara (E)',hi:'नालासोपारा (पूर्व)'},id:'MG-0002',photo:''}];
+let MEMBERS=[]; /* loaded from the database via the API */
 /* ================================== */
 
 const T={
- en:{hl1:'Founder & President, Mauli Group',hl3:'Founder & President, Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',brand:'Mauli Group',brandU:'MAULI GROUP',loc:'Santosh Bhuvan, Nalasopara (E)',org:'Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',yuva:'Yuva Adhyaksh, Bahujan Vikas Aaghadi',call:'Call',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'Welcome to',pl:'',enter:'Enter Dashboard',pres:'President',presd:'Know our leader',members:'Members',memd:'Search our family',area:'Area',explore:'Explore',join:'Join Mauli Group',joind:'Send a membership request',joinS:'Join',notices:'Notices',nonotice:'No notices yet. Updates from the group will appear here.',home:'Home',search:'Search by name, ID or area',nomem:'No members match your search.',presLine:'Founder & President',
+ en:{consent:'I agree to receive WhatsApp notices from Mauli Group.',e5:'Could not send the request. Please try again.',hl1:'Founder & President, Mauli Group',hl3:'Founder & President, Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',brand:'Mauli Group',brandU:'MAULI GROUP',loc:'Santosh Bhuvan, Nalasopara (E)',org:'Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',yuva:'Yuva Adhyaksh, Bahujan Vikas Aaghadi',call:'Call',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'Welcome to',pl:'',enter:'Enter Dashboard',pres:'President',presd:'Know our leader',members:'Members',memd:'Search our family',area:'Area',explore:'Explore',join:'Join Mauli Group',joind:'Send a membership request',joinS:'Join',notices:'Notices',nonotice:'No notices yet. Updates from the group will appear here.',home:'Home',search:'Search by name, ID or area',nomem:'No members match your search.',presLine:'Founder & President',
   fn:'Full name',fm:'Mobile number (10 digits)',fa:'Area',fi:'Short introduction',send:'Send request',close:'Close',e1:'Enter your full name.',e2:'Enter a valid 10-digit mobile number.',e3:'Enter your area.',e4:'Write at least 10 characters about yourself.',ok:'Request received. The admin will review it and share the WhatsApp group link after approval.'},
  /* Hindi translations (the only place with Devanagari text) */
- hi:{hl1:'माऊली ग्रुप संस्थापक व अध्यक्ष',hl3:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था संस्थापक व अध्यक्ष',brand:'माऊली ग्रुप',brandU:'माऊली ग्रुप',loc:'संतोष भुवन, नालासोपारा (पूर्व)',org:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था',yuva:'युवा अध्यक्ष, बहुजन विकास आघाडी',call:'कॉल करें',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'स्वागत है',pl:'',enter:'डैशबोर्ड खोलें',pres:'अध्यक्ष',presd:'हमारे नेता को जानें',members:'सदस्य',memd:'हमारे परिवार को खोजें',area:'क्षेत्र',explore:'देखें',join:'माऊली ग्रुप से जुड़ें',joind:'सदस्यता का अनुरोध भेजें',joinS:'जुड़ें',notices:'सूचनाएँ',nonotice:'अभी कोई सूचना नहीं है। ग्रुप की जानकारी यहाँ दिखेगी।',home:'होम',search:'नाम, ID या क्षेत्र से खोजें',nomem:'खोज से कोई सदस्य नहीं मिला।',presLine:'संस्थापक व अध्यक्ष',
+ hi:{consent:'मैं माऊली ग्रुप से WhatsApp सूचनाएँ प्राप्त करने के लिए सहमत हूँ।',e5:'अनुरोध नहीं भेजा जा सका। कृपया फिर कोशिश करें।',hl1:'माऊली ग्रुप संस्थापक व अध्यक्ष',hl3:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था संस्थापक व अध्यक्ष',brand:'माऊली ग्रुप',brandU:'माऊली ग्रुप',loc:'संतोष भुवन, नालासोपारा (पूर्व)',org:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था',yuva:'युवा अध्यक्ष, बहुजन विकास आघाडी',call:'कॉल करें',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'स्वागत है',pl:'',enter:'डैशबोर्ड खोलें',pres:'अध्यक्ष',presd:'हमारे नेता को जानें',members:'सदस्य',memd:'हमारे परिवार को खोजें',area:'क्षेत्र',explore:'देखें',join:'माऊली ग्रुप से जुड़ें',joind:'सदस्यता का अनुरोध भेजें',joinS:'जुड़ें',notices:'सूचनाएँ',nonotice:'अभी कोई सूचना नहीं है। ग्रुप की जानकारी यहाँ दिखेगी।',home:'होम',search:'नाम, ID या क्षेत्र से खोजें',nomem:'खोज से कोई सदस्य नहीं मिला।',presLine:'संस्थापक व अध्यक्ष',
   fn:'पूरा नाम',fm:'मोबाइल नंबर (10 अंक)',fa:'क्षेत्र',fi:'छोटा परिचय',send:'अनुरोध भेजें',close:'बंद करें',e1:'अपना पूरा नाम लिखें।',e2:'सही 10 अंकों का मोबाइल नंबर लिखें।',e3:'अपना क्षेत्र लिखें।',e4:'अपने बारे में कम से कम 10 अक्षर लिखें।',ok:'अनुरोध मिल गया। Admin जाँच के बाद मंज़ूरी देंगे और WhatsApp ग्रुप का लिंक भेजेंगे।'}
 };
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -159,9 +166,10 @@ function render(){
  $('#cM').textContent=MEMBERS.length;drawMembers();if($('#sh').classList.contains('on'))joinForm();
 }
 function drawMembers(){const q=$('#q').value.toLowerCase().trim();
- const list=MEMBERS.filter(m=>!q||[m.name.en,m.name.hi,m.id,m.area.en,m.area.hi,m.des.en,m.des.hi].join(' ').toLowerCase().includes(q));
- $('#mg').innerHTML=list.map((m,i)=>`<div class="mc"><div class="av" data-i2="${i}"></div><b>${esc(m.name[L])}</b><div class="d">${esc(m.des[L])}</div><div class="a">📍 ${esc(m.area[L])}</div><span class="id">${esc(m.id)}</span></div>`).join('');
- $$('#mg .av').forEach(a=>{const m=list[+a.dataset.i2];pic(a,m.name.en,m.photo)});$('#me').style.display=list.length?'none':'block'}
+ const list=MEMBERS.filter(m=>!q||[m.name,m.mid,m.designation].join(' ').toLowerCase().includes(q));
+ $('#mg').innerHTML=list.map((m,i)=>`<div class="mc"><div class="av" data-i2="${i}"></div><b>${esc(m.name)}</b><div class="d">${esc(m.designation)}</div><span class="id">${esc(m.mid)}</span></div>`).join('');
+ $$('#mg .av').forEach(a=>{const m=list[+a.dataset.i2];if(m.photo)a.style.backgroundImage=`url("${API}photo/${encodeURIComponent(m.id)}?v=${m.photo}")`;else a.textContent=ini(m.name)});
+ $('#me').style.display=list.length?'none':'block'}
 $('#q').oninput=drawMembers;
 [['#lh','hi'],['#le','en'],['#sl-h','hi'],['#sl-e','en']].forEach(([i,l])=>$(i).onclick=()=>setL(l));
 
@@ -170,19 +178,110 @@ $('#q').oninput=drawMembers;
 function go(k){$$('.scr').forEach(s=>s.classList.remove('on'));$('#s-'+k).classList.add('on');$$('nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===k));scrollTo({top:0})}
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
-/* join sheet (form only: backend not connected yet) */
+/* join sheet: sends the request to the admin via the API */
 $$('[data-join]').forEach(b=>b.onclick=()=>{joinForm();$('#sh').classList.add('on')});
 $('#sh').onclick=e=>{if(e.target.id==='sh')$('#sh').classList.remove('on')};
-function joinForm(){$('#jb').innerHTML=`<div class="fld"><label>${tr('fn')}</label><input id="jn" maxlength="60" autocomplete="name"></div><div class="fld"><label>${tr('fm')}</label><input id="jm" inputmode="tel" maxlength="14" autocomplete="tel"></div><div class="fld"><label>${tr('fa')}</label><input id="ja" maxlength="60"></div><div class="fld"><label>${tr('fi')}</label><textarea id="ji" rows="3" maxlength="300"></textarea></div><div class="err" id="je" role="alert"></div><div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="js">${tr('send')}</button><button class="btn g" id="jc">${tr('close')}</button></div>`;
+function joinForm(){$('#jb').innerHTML=`<div class="fld"><label>${tr('fn')}</label><input id="jn" maxlength="60" autocomplete="name"></div><div class="fld"><label>${tr('fm')}</label><input id="jm" inputmode="tel" maxlength="14" autocomplete="tel"></div><div class="fld"><label>${tr('fa')}</label><input id="ja" maxlength="60"></div><div class="fld"><label>${tr('fi')}</label><textarea id="ji" rows="3" maxlength="300"></textarea></div><label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--mut)"><input type="checkbox" id="jx" style="width:auto;margin-top:4px">${tr('consent')}</label><div class="err" id="je" role="alert"></div><div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="js">${tr('send')}</button><button class="btn g" id="jc">${tr('close')}</button></div>`;
  $('#jc').onclick=()=>$('#sh').classList.remove('on');
- $('#js').onclick=()=>{const n=$('#jn').value.trim(),m=$('#jm').value.replace(/[\s-]/g,'').replace(/^(\+91|0)/,''),a=$('#ja').value.trim(),i=$('#ji').value.trim();
+ $('#js').onclick=async()=>{const n=$('#jn').value.trim(),m=$('#jm').value.replace(/[\s-]/g,'').replace(/^(\+91|0)/,''),a=$('#ja').value.trim(),i=$('#ji').value.trim();
   const e=n.length<2?'e1':!/^[6-9]\d{9}$/.test(m)?'e2':a.length<2?'e3':i.length<10?'e4':'';
   if(e){$('#je').textContent=tr(e);return}
-  /* TODO: send to database (Supabase) once connected */
-  $('#jb').innerHTML=`<p style="margin:12px 0 18px">✅ ${tr('ok')}</p><button class="btn" id="jc2">${tr('close')}</button>`;$('#jc2').onclick=()=>$('#sh').classList.remove('on')}}
+  $('#js').disabled=true;
+  try{const r=await fetch(API+'join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,mobile:m,area:a,intro:i,consent:$('#jx').checked})});if(!r.ok)throw new Error('failed');
+   $('#jb').innerHTML=`<p style="margin:12px 0 18px">&#9989; ${tr('ok')}</p><button class="btn" id="jc2">${tr('close')}</button>`;$('#jc2').onclick=()=>$('#sh').classList.remove('on')}
+  catch(x){$('#je').textContent=tr('e5');$('#js').disabled=false}}}
+
+/* ===== Backend API + admin console ===== */
+/* Leave API_BASE empty on Netlify. If this page is hosted elsewhere (for example GitHub Pages),
+   set it to your Netlify site URL, e.g. 'https://mauligroup.netlify.app' */
+const API_BASE='';
+const API=API_BASE+'/.netlify/functions/api/';
+let TOKEN='';try{TOKEN=sessionStorage.getItem('mg_tok')||''}catch(e){}
+const A={tab:'members',members:[],requests:[],notices:[],open:null,q:'',msg:'',mode:'all',pick:new Set(),key:'',photo:'',timer:0};
+const fmt=d=>new Date(d).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+const note=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>e.style.display='none',4500)};
+const adm=$('#adm'),abody=()=>$('#admBody');
+
+async function api(path,opt={}){
+ const r=await fetch(API+path,{method:opt.method||'GET',headers:{'content-type':'application/json',...(TOKEN?{authorization:'Bearer '+TOKEN}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401&&TOKEN){TOKEN='';try{sessionStorage.removeItem('mg_tok')}catch(e){}}
+ if(!r.ok)throw new Error(j.error||'Request failed');return j}
+async function loadMembers(){try{MEMBERS=await api('members');render()}catch(e){}}
+
+$('#admLink').onclick=e=>{e.preventDefault();adm.classList.add('on');TOKEN?admShow():admLogin()};
+$('#admX').onclick=()=>{adm.classList.remove('on');clearInterval(A.timer)};
+
+function admLogin(msg){
+ clearInterval(A.timer);$('#admTabs').innerHTML='';
+ abody().innerHTML=`<div class="fld"><label>Admin password</label><input id="ap" type="password" autocomplete="current-password"></div><div class="err" id="ae" role="alert">${esc(msg||'')}</div><button class="btn" id="al">Sign in</button>`;
+ const go=async()=>{try{const j=await api('login',{method:'POST',body:{password:$('#ap').value}});TOKEN=j.token;try{sessionStorage.setItem('mg_tok',TOKEN)}catch(e){}admShow()}catch(e){$('#ae').textContent=e.message}};
+ $('#al').onclick=go;$('#ap').onkeydown=e=>{if(e.key==='Enter')go()}}
+
+async function admShow(tab){
+ if(tab)A.tab=tab;clearInterval(A.timer);
+ try{[A.members,A.requests]=await Promise.all([api('admin/members'),api('admin/requests')])}
+ catch(e){if(!TOKEN)return admLogin('Please sign in again.');abody().innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+ $('#admTabs').innerHTML=[['members','Members'],['requests','Join requests'],['notice','Notice board'],['history','Notice history']].map(([k,l])=>`<button class="${A.tab===k?'on':''}" data-t="${k}">${l}${k==='requests'&&A.requests.length?`<span class="dot">${A.requests.length}</span>`:''}</button>`).join('')+'<button data-t="out">Sign out</button>';
+ $('#admTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='out'){TOKEN='';try{sessionStorage.removeItem('mg_tok')}catch(e){}admLogin()}else admShow(b.dataset.t)});
+ ({members:vMembers,requests:vRequests,notice:vNotice,history:vHistory})[A.tab]()}
+
+/* ---- members ---- */
+function vMembers(){
+ const q=A.q.toLowerCase(),L=A.members.filter(m=>!q||(m.name+m.phone+m.mid+m.designation).toLowerCase().includes(q));
+ abody().innerHTML=`<div class="row"><b>${A.members.length} members &bull; ${A.members.filter(m=>m.optIn).length} opted in for WhatsApp</b><button class="btn sm" id="ma">+ Add New Member</button></div><input id="aq" placeholder="Search members" value="${esc(A.q)}" style="margin:10px 0"><div class="tbl"><table><tr><th>ID</th><th>Name</th><th>WhatsApp</th><th>Designation</th><th>Notices</th><th></th></tr>${L.map(m=>`<tr><td>${esc(m.mid)}</td><td>${esc(m.name)}</td><td>+${esc(m.phone)}</td><td>${esc(m.designation)}</td><td>${m.optIn?'<span class="ok">Opted in</span>':'<span class="no">Not opted in</span>'}</td><td><button class="btn g sm" data-e="${esc(m.id)}">Edit</button> <button class="btn g sm" data-d="${esc(m.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No members yet. Add your first member.</td></tr>'}</table></div>`;
+ $('#ma').onclick=()=>vForm(null);
+ $('#aq').oninput=e=>{A.q=e.target.value;vMembers();const i=$('#aq');i.focus();i.setSelectionRange(99,99)};
+ abody().querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>vForm(A.members.find(m=>m.id===b.dataset.e)));
+ abody().querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{const m=A.members.find(x=>x.id===b.dataset.d);if(!confirm(`Delete ${m.name}? They will also be removed from the notice list.`))return;try{await api('admin/members/'+m.id,{method:'DELETE'});await loadMembers();admShow('members')}catch(e){note(e.message)}})}
+
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,320/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};img.onerror=()=>rej(new Error('Please choose a valid image'));img.src=u})}
+
+function vForm(m,reqId){
+ const e=!!(m&&m.id);m=m||{};A.photo='';
+ abody().innerHTML=`<h3>${e?'Edit member':'Add new member'}</h3><div class="f"><div class="fld"><label>Full name *</label><input id="fn1" maxlength="80" value="${esc(m.name)}"></div><div class="fld"><label>WhatsApp mobile number *</label><input id="fp1" inputmode="tel" maxlength="16" value="${esc(m.phone)}" placeholder="10-digit number or with country code"></div><div class="fld"><label>Designation / position</label><input id="fd1" maxlength="60" value="${esc(m.designation||'')}" placeholder="Member"></div><div class="fld"><label>Address (optional)</label><input id="fa1" maxlength="200" value="${esc(m.address)}"></div><div class="fld"><label>Profile photo (optional)</label><input type="file" id="ff1" accept="image/*">${e&&m.hasPhoto?'<label style="display:block;margin-top:6px"><input type="checkbox" id="fr1" style="width:auto"> Remove current photo</label>':''}</div><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="fo1" style="width:auto;margin-top:4px" ${m.optIn?'checked':''}> This member has agreed to receive WhatsApp notices from Mauli Group</label><div class="err" id="fe" role="alert"></div><div class="row" style="justify-content:flex-start"><button class="btn" id="fs">Save</button><button class="btn g" id="fx">Cancel</button></div></div>`;
+ $('#fx').onclick=()=>admShow(reqId?'requests':'members');
+ $('#ff1').onchange=async ev=>{try{A.photo=ev.target.files[0]?await shrink(ev.target.files[0]):''}catch(x){$('#fe').textContent=x.message}};
+ $('#fs').onclick=async()=>{
+  const body={name:$('#fn1').value,phone:$('#fp1').value,designation:$('#fd1').value,address:$('#fa1').value,optIn:$('#fo1').checked,photo:A.photo||undefined,removePhoto:!!($('#fr1')&&$('#fr1').checked)};
+  $('#fs').disabled=true;
+  try{await api(e?'admin/members/'+m.id:'admin/members',{method:e?'PUT':'POST',body});if(reqId)await api('admin/requests/'+reqId,{method:'DELETE'});await loadMembers();note('Member saved');admShow(reqId?'requests':'members')}
+  catch(x){$('#fe').textContent=x.message;$('#fs').disabled=false}}}
+
+/* ---- join requests ---- */
+function vRequests(){
+ abody().innerHTML=A.requests.length?`<div class="tbl"><table><tr><th>Name</th><th>Mobile</th><th>Area</th><th>Introduction</th><th>WhatsApp consent</th><th></th></tr>${A.requests.map(r=>`<tr><td>${esc(r.name)}</td><td>+${esc(r.phone)}</td><td>${esc(r.area)}</td><td style="white-space:normal;min-width:180px">${esc(r.intro)}</td><td>${r.consent?'<span class="ok">Yes</span>':'<span class="no">No</span>'}</td><td><button class="btn sm" data-a="${esc(r.id)}">Add as member</button> <button class="btn g sm" data-x="${esc(r.id)}">Dismiss</button></td></tr>`).join('')}</table></div>`:'<p class="mut">No pending join requests.</p>';
+ abody().querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const r=A.requests.find(x=>x.id===b.dataset.a);vForm({name:r.name,phone:r.phone,address:r.area,optIn:r.consent},r.id)});
+ abody().querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{try{await api('admin/requests/'+b.dataset.x,{method:'DELETE'});admShow('requests')}catch(e){note(e.message)}})}
+
+/* ---- notice board ---- */
+function vNotice(){
+ const el=A.members.filter(m=>m.optIn);
+ abody().innerHTML=`<label class="mut">Notice message (sent exactly as typed)</label><textarea id="nm" rows="7" maxlength="900" placeholder="Type your notice or announcement here">${esc(A.msg)}</textarea><div class="mut"><span id="nc">${A.msg.length}</span>/900</div><div class="row" style="justify-content:flex-start;margin:10px 0"><label><input type="radio" name="md" value="all" ${A.mode==='all'?'checked':''}> All opted-in members (${el.length})</label><label><input type="radio" name="md" value="selected" ${A.mode==='selected'?'checked':''}> Selected members</label></div><div id="pk" class="pick" style="display:${A.mode==='selected'?'block':'none'}">${el.map(m=>`<label><input type="checkbox" data-p="${esc(m.id)}" ${A.pick.has(m.id)?'checked':''}> ${esc(m.name)} <small class="mut">+${esc(m.phone)}</small></label>`).join('')||'<span class="mut">No opted-in members yet.</span>'}</div><div class="err" id="ne" role="alert"></div><button class="btn" id="ns">Publish &amp; Send WhatsApp</button>`;
+ $('#nm').oninput=e=>{A.msg=e.target.value;$('#nc').textContent=A.msg.length};
+ abody().querySelectorAll('[name=md]').forEach(r=>r.onchange=()=>{A.mode=r.value;$('#pk').style.display=A.mode==='selected'?'block':'none'});
+ abody().querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>c.checked?A.pick.add(c.dataset.p):A.pick.delete(c.dataset.p));
+ $('#ns').onclick=async()=>{
+  const n=A.mode==='all'?el.length:A.pick.size;
+  if(!A.msg.trim())return $('#ne').textContent='Write a notice first.';
+  if(!n)return $('#ne').textContent='No recipients selected.';
+  if(!confirm(`Send this notice to ${n} member${n>1?'s':''} on WhatsApp?`))return;
+  if(!A.key)A.key=crypto.randomUUID(); /* same key on retry prevents double sending */
+  $('#ns').disabled=true;$('#ne').textContent='';
+  try{const j=await api('admin/notices',{method:'POST',body:{message:A.msg,mode:A.mode,memberIds:[...A.pick],key:A.key}});A.msg='';A.key='';A.pick.clear();note(`Notice queued for ${j.total||n} members`);admShow('history')}
+  catch(x){$('#ne').textContent=x.message;$('#ns').disabled=false}}}
+
+/* ---- notice history ---- */
+async function vHistory(){
+ clearInterval(A.timer);
+ try{A.notices=await api('admin/notices')}catch(e){abody().innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+ abody().innerHTML=A.notices.length?A.notices.map(n=>`<div class="nc" data-n="${esc(n.id)}"><small class="mut">${fmt(n.createdAt)} &bull; ${n.mode==='all'?'All members':'Selected members'}${n.status!=='done'?' &bull; Sending...':''}</small><p>${esc(n.message)}</p><div class="chips"><span>Recipients ${n.total}</span><span class="ok">Successful ${n.ok}</span><span>Delivered ${n.delivered}</span><span class="no">Failed ${n.failed}</span>${n.queued?`<span>Pending ${n.queued}</span>`:''}</div>${A.open===n.id?'<div id="det" class="tbl" style="margin-top:10px">Loading...</div>':''}</div>`).join(''):'<p class="mut">No notices published yet.</p>';
+ abody().querySelectorAll('.nc').forEach(c=>c.onclick=ev=>{if(ev.target.closest('#det,button'))return;A.open=A.open===c.dataset.n?null:c.dataset.n;vHistory()});
+ if(A.open){try{const n=await api('admin/notices/'+A.open),d=$('#det');if(d){d.innerHTML=`<table><tr><th>Member</th><th>Mobile</th><th>Status</th><th>Detail</th></tr>${n.recipients.map(r=>`<tr><td>${esc(r.name)}</td><td>+${esc(r.phone)}</td><td class="${r.state==='failed'?'no':'ok'}">${esc(r.state)}</td><td>${esc(r.error)}</td></tr>`).join('')}</table>${n.failed&&n.status==='done'?'<button class="btn sm" id="rt" style="margin-top:10px">Retry failed</button>':''}`;const rt=$('#rt');if(rt)rt.onclick=async()=>{rt.disabled=true;try{await api(`admin/notices/${n.id}/retry`,{method:'POST'});note('Retrying failed messages');vHistory()}catch(e){note(e.message);rt.disabled=false}}}}catch(e){}}
+ if(A.notices.some(n=>n.status!=='done'))A.timer=setInterval(()=>{if(adm.classList.contains('on')&&A.tab==='history')vHistory()},6000)}
 
 /* splash */
-function enter(){$('#splash').classList.add('out');setTimeout(()=>$('#splash').remove(),700)}
+function enter(){const sp=$('#splash');if(!sp)return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)}
 $('#enter').onclick=enter;setTimeout(enter,6500);
-render();
+render();loadMembers();
 </script></body></html>
