@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAULI GROUP – मौली ग्रुप</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ee;--surf:#fff;--ink:#14213d;--mut:#5b6478;--navy:#0b1b3a;--gold:#d99a1e;--gold2:#f2c14e;--line:#e6e0d3;--ok:#1f9d55;--bad:#d64545;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1226;--surf:#111c38;--ink:#eef1f8;--mut:#9aa6c0;--line:#22305a}}
+:root[data-theme="dark"]{--bg:#0a1226;--surf:#111c38;--ink:#eef1f8;--mut:#9aa6c0;--line:#22305a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Poppins,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display','Noto Sans Devanagari',Georgia,serif;line-height:1.2}
+a{color:inherit}.wrap{max-width:1140px;margin:auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.06em;text-decoration:none}
+.links{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px}.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--gold)}
+.btn{border:0;cursor:pointer;font:600 14px Poppins,sans-serif;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;box-shadow:0 8px 22px -8px var(--gold);transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.sm{padding:6px 14px;font-size:12px}.btn.ok{background:var(--ok);color:#fff;box-shadow:none}.btn.bad{background:var(--bad);color:#fff;box-shadow:none}
+.hero{background:radial-gradient(900px 400px at 85% 0,#2a3f7a55,transparent),linear-gradient(160deg,#07122b,#12285a);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 22px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.tag{display:inline-block;color:var(--gold2);border:1px solid #f2c14e66;border-radius:99px;padding:4px 14px;font-size:12px;letter-spacing:.14em;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,6vw,60px)}.hero h1 span{color:var(--gold2)}.hero p{color:#c9d3ee;margin:16px 0 26px;max-width:520px}
+.pres{perspective:900px;justify-self:center}.pcard{width:min(300px,78vw);background:linear-gradient(160deg,#ffffff1f,#ffffff08);border:1px solid #f2c14e55;border-radius:22px;padding:14px;transform-style:preserve-3d;transition:transform .15s;box-shadow:0 30px 60px -20px #000a;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -8px}}
+.pcard .ph{aspect-ratio:4/5;border-radius:14px;background:#1b2f66 center/cover;display:grid;place-items:center;font:700 64px 'Playfair Display',serif;color:var(--gold2)}
+.pcard h3{margin-top:12px;font-size:20px}.pcard small{color:var(--gold2);font-size:14px}
+section{padding:70px 0}.st{text-align:center;margin-bottom:34px}.st h2{font-size:clamp(26px,4vw,38px)}.st h2:after{content:"";display:block;width:60px;height:3px;background:var(--gold);margin:12px auto 0;border-radius:3px}.st p{color:var(--mut);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-50px;position:relative;z-index:2}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px -18px #0006}
+.stat{text-align:center}.stat b{display:block;font:700 34px 'Playfair Display',serif;color:var(--gold)}.stat span{color:var(--mut);font-size:13px}
+.about{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}.about .ph{aspect-ratio:4/5;border-radius:18px;background:var(--navy) center/cover;display:grid;place-items:center;font:700 70px 'Playfair Display';color:var(--gold2)}
+.about h3{font-size:28px}.about .role{color:var(--gold);font-weight:600;margin:4px 0 12px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 190px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.m{text-align:center;transition:.3s;opacity:0;transform:translateY(18px)}.m.in{opacity:1;transform:none}.m:hover{transform:translateY(-6px);border-color:var(--gold)}
+.av{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;background:var(--navy) center/cover;display:grid;place-items:center;color:var(--gold2);font:700 30px 'Playfair Display';border:3px solid var(--gold2)}
+.m h3{font-size:17px}.m .d{color:var(--gold);font-size:13px;font-weight:600}.m .i{color:var(--mut);font-size:12.5px;margin-top:6px}.chip{display:inline-block;background:#d99a1e22;color:var(--gold);border-radius:99px;padding:2px 10px;font-size:11.5px;margin-top:8px}
+.cta{background:linear-gradient(160deg,#07122b,#12285a);color:#fff;text-align:center;border-radius:24px;padding:46px 20px}.cta p{color:#c9d3ee;margin:10px 0 22px}
+footer{background:#050d20;color:#9aa6c0;text-align:center;padding:34px 18px;font-size:13px}footer b{color:var(--gold2);letter-spacing:.2em;font-family:'Playfair Display',serif}
+.ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;padding-top:calc(18px + env(safe-area-inset-top,0px))}.ov.on{display:flex}
+.box{background:var(--bg);border-radius:20px;width:min(560px,100%);padding:24px;margin:auto}.box.big{width:min(980px,100%)}
+.box h3{margin-bottom:14px}.f{display:grid;gap:10px}.f label{font-size:12.5px;color:var(--mut)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--bad);font-size:12.5px;min-height:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tabs button{border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:500 13px Poppins}.tabs button.on{background:var(--navy);color:var(--gold2)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.dot{background:var(--bad);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:5px}
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;border-left:4px solid var(--gold2);padding:12px 18px;border-radius:12px;z-index:90;display:none;max-width:300px}
+@media(max-width:760px){.hero .wrap,.about{grid-template-columns:1fr}.links a.h{display:none}.about .ph{max-width:240px;margin:auto}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><div class="wrap"><a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#d99a1e"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="#0b1b3a" stroke="url(#g)" stroke-width="2.5"/><path d="M10 28V12l10 11 10-11v16" fill="none" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/></svg>MAULI GROUP</a>
+<div class="links"><a class="h" href="#president">अध्यक्ष</a><a class="h" href="#members">हमारे सदस्य</a><a class="h" href="#join">Join</a><a href="#" id="adminBtn">Admin</a></div></div></nav>
+
+<header class="hero" id="top"><div class="wrap"><div>
+<span class="tag">आपला समाज • आपली ताकद</span>
+<h1 id="hTitle">MAULI <span>GROUP</span></h1><p id="hSub">एकता, सेवा और सहयोग पर आधारित एक सम्मानित संगठन। हमारे अध्यक्ष और सदस्यों से मिलें और हमारे परिवार का हिस्सा बनें।</p>
+<button class="btn" data-join>Join MAULI GROUP →</button></div>
+<div class="pres"><div class="pcard" id="tilt"><div class="ph" id="hPh">M</div><h3 id="hName">अध्यक्ष का नाम</h3><small id="hRole">अध्यक्ष</small></div></div></div></header>
+
+<div class="wrap"><div class="stats"><div class="card stat"><b id="nM">0</b><span>सदस्य</span></div><div class="card stat"><b id="nP">–</b><span>Pending</span></div><div class="card stat"><b id="nA">0</b><span>Approved</span></div></div></div>
+
+<section id="president"><div class="wrap"><div class="st"><h2>अध्यक्ष / President</h2><p>हमारे नेतृत्व का परिचय</p></div>
+<div class="card about"><div class="ph" id="aPh">M</div><div><h3 id="aName"></h3><div class="role" id="aRole">अध्यक्ष</div><p id="aBio"></p><p style="margin-top:10px;color:var(--mut)" id="aExtra"></p></div></div></div></section>
+
+<section id="members" style="padding-top:20px"><div class="wrap"><div class="st"><h2>हमारे सदस्य / Our Members</h2><p>Search and filter our directory</p></div>
+<div class="tools"><input id="q" placeholder="🔍 Search name, ID, area…"><select id="fArea"><option value="">All areas</option></select><select id="fDes"><option value="">All designations</option></select></div>
+<div class="grid" id="grid"></div><p id="empty" style="text-align:center;color:var(--mut);display:none;padding:30px">No members found.</p></div></section>
+
+<section id="join"><div class="wrap"><div class="cta"><h2>Become a part of MAULI GROUP</h2><p>Submit a request. After admin approval you will receive the official WhatsApp group link.</p><button class="btn" data-join>Join MAULI GROUP</button></div></div></section>
+<footer><b>MAULI GROUP</b><p style="margin-top:8px">© <span id="yr"></span> MAULI GROUP. All rights reserved. • एकता • सेवा • सहयोग</p></footer>
+
+<div class="ov" id="joinOv"><div class="box"><h3>Join MAULI GROUP – सदस्यता अनुरोध</h3><div id="joinBody"></div><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-close>Close</button></div></div></div>
+<div class="ov" id="admOv"><div class="box big"><div class="row" style="justify-content:space-between"><h3>Admin Dashboard</h3><button class="btn ghost sm" data-close>Close</button></div><div class="tabs" id="tabs"></div><div id="admBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={db:null,uid:null,admin:false,assets:null,members:[],apps:[],cfg:{},invite:null,tab:'ov',first:true,secret:''};
+const DEF={name:'अध्यक्ष का नाम',title:'अध्यक्ष',bio:'यहाँ अध्यक्ष का परिचय लिखा जाएगा (Admin → Homepage से बदलें)।',extra:'',photo:'',heroTitle:'',heroSub:''};
+const ini=n=>(n||'M').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const avatar=(el,name,url)=>{el.style.backgroundImage=url?`url("${url.replace(/"/g,'')}")`:'';el.textContent=url?'':ini(name)};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',5000)};
+$('#yr').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.ov').classList.remove('on'));
+
+/* President tilt */
+const T=$('#tilt');T.parentElement.onmousemove=e=>{const r=T.getBoundingClientRect();T.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*18}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*18}deg)`};T.parentElement.onmouseleave=()=>T.style.transform='';
+
+function count(el,n){const s=+el.textContent||0,t=performance.now();(function f(x){const p=Math.min(1,(x-t)/700);el.textContent=Math.round(s+(n-s)*p);if(p<1)requestAnimationFrame(f)})(t)}
+function renderCfg(){const c={...DEF,...S.cfg};$('#hName').textContent=c.name;$('#hRole').textContent=c.title;avatar($('#hPh'),c.name,c.photo);avatar($('#aPh'),c.name,c.photo);$('#aName').textContent=c.name;$('#aRole').textContent=c.title;$('#aBio').textContent=c.bio;$('#aExtra').textContent=c.extra;
+ if(c.heroTitle)$('#hTitle').textContent=c.heroTitle;if(c.heroSub)$('#hSub').textContent=c.heroSub}
+function renderMembers(){const q=$('#q').value.toLowerCase(),fa=$('#fArea').value,fd=$('#fDes').value;
+ const opt=(sel,k,cur)=>{const v=[...new Set(S.members.map(m=>m[k]).filter(Boolean))].sort();sel.innerHTML=`<option value="">${sel.options[0].text}</option>`+v.map(x=>`<option>${esc(x)}</option>`).join('');sel.value=v.includes(cur)?cur:''};
+ if(!renderMembers.o){opt($('#fArea'),'area',fa);opt($('#fDes'),'designation',fd)}
+ const L=S.members.filter(m=>(!fa||m.area===fa)&&(!fd||m.designation===fd)&&(!q||[m.name,m.mid,m.area,m.designation].join(' ').toLowerCase().includes(q)));
+ $('#grid').innerHTML=L.map(m=>`<div class="card m"><div class="av" data-p="${esc(m.photo||'')}">${m.photo?'':esc(ini(m.name))}</div><h3>${esc(m.name)}</h3><div class="d">${esc(m.designation||'सदस्य')}</div><div class="i">📍 ${esc(m.area||'—')}</div>${m.showContact&&m.phone?`<div class="i">📞 ${esc(m.phone)}</div>`:''}<span class="chip">ID: ${esc(m.mid||'—')}</span></div>`).join('');
+ $('#grid').querySelectorAll('.av[data-p]').forEach(a=>{if(a.dataset.p&&/^(https:|\/_blob\/)/.test(a.dataset.p))a.style.backgroundImage=`url("${a.dataset.p}")`});
+ $('#empty').style.display=L.length?'none':'block';requestAnimationFrame(()=>document.querySelectorAll('.m').forEach((e,i)=>setTimeout(()=>e.classList.add('in'),i*40)));
+ count($('#nM'),S.members.length);count($('#nA'),S.apps.filter(a=>a.status==='approved').length);$('#nP').textContent=S.admin?S.apps.filter(a=>a.status==='pending').length:'–'}
+['#q','#fArea','#fDes'].forEach(s=>$(s).oninput=()=>{renderMembers.o=1;renderMembers()});
+
+/* Join flow */
+function joinView(){const b=$('#joinBody');
+ if(!S.db||!S.uid){b.innerHTML='<p>Please sign in to claude.ai to submit a membership request, then reopen this page.</p>';return}
+ const iv=S.invite;
+ if(iv&&iv.status==='approved'){b.innerHTML=`<p style="margin-bottom:14px">✅ आपकी सदस्यता स्वीकृत हो गई है! / Your request is approved.</p><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${/^https:\/\/chat\.whatsapp\.com\//.test(iv.link||'')?esc(iv.link):'#'}">Join WhatsApp Group</a>`;return}
+ if(iv&&iv.status==='rejected'){b.innerHTML='<p>Sorry, your request was not approved at this time.</p>';return}
+ if(S.mine&&S.mine.status==='pending'){b.innerHTML='<p>⏳ आपका अनुरोध प्रतीक्षा में है। Admin approval के बाद यहाँ WhatsApp link मिलेगा।</p>';return}
+ b.innerHTML=`<div class="f"><div><label>Full name *</label><input id="jn" maxlength="60"></div><div><label>Mobile number * (10 digits)</label><input id="jm" inputmode="tel" maxlength="14"></div><div><label>Area *</label><input id="ja" maxlength="60"></div><div><label>Short introduction *</label><textarea id="ji" rows="3" maxlength="300"></textarea></div><div class="err" id="je"></div><button class="btn" id="js">Submit request</button></div>`;
+ $('#js').onclick=async()=>{const n=$('#jn').value.trim(),m=$('#jm').value.replace(/[\s-]/g,'').replace(/^(\+91|0)/,''),a=$('#ja').value.trim(),i=$('#ji').value.trim();
+  const e=n.length<2?'Enter your full name.':!/^[6-9]\d{9}$/.test(m)?'Enter a valid 10-digit mobile number.':a.length<2?'Enter your area.':i.length<10?'Introduction must be at least 10 characters.':'';
+  if(e){$('#je').textContent=e;return}
+  try{$('#js').disabled=true;await S.db.doc('applications/'+S.uid).set({name:n,mobile:m,area:a,intro:i,status:'pending',at:Date.now()});toast('Request submitted ✔')}catch(x){$('#je').textContent='Could not submit. Please try again.';$('#js').disabled=false}}}
+document.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>{joinView();$('#joinOv').classList.add('on')});
+
+/* Admin */
+$('#adminBtn').onclick=e=>{e.preventDefault();if(!S.admin){toast('Admin access requires signing in to claude.ai as the page owner.');return}admView();$('#admOv').classList.add('on')};
+const TABS=[['ov','Overview'],['rq','Requests'],['mb','Members'],['hp','Homepage & President']];
+function admView(){const pend=S.apps.filter(a=>a.status==='pending').length;
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${l}${k==='rq'&&pend?`<span class="dot">${pend}</span>`:''}</button>`).join('');
+ $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;admView()});
+ const B=$('#admBody');
+ if(S.tab==='ov')B.innerHTML=`<div class="stats" style="margin:0"><div class="card stat"><b>${S.members.length}</b><span>Total members</span></div><div class="card stat"><b>${pend}</b><span>Pending</span></div><div class="card stat"><b>${S.apps.filter(a=>a.status==='approved').length}</b><span>Approved</span></div></div>`;
+ if(S.tab==='rq')B.innerHTML=`<div class="tbl"><table><tr><th>Name</th><th>Mobile</th><th>Area</th><th>Intro</th><th>Status</th><th></th></tr>${S.apps.sort((a,b)=>b.at-a.at).map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.mobile)}</td><td>${esc(a.area)}</td><td style="white-space:normal;max-width:240px">${esc(a.intro)}</td><td>${esc(a.status)}</td><td>${a.status==='pending'?`<button class="btn ok sm" data-ap="${esc(a.id)}">Approve</button> <button class="btn bad sm" data-rj="${esc(a.id)}">Reject</button>`:''}</td></tr>`).join('')||'<tr><td colspan=6>No requests yet.</td></tr>'}</table></div>`;
+ if(S.tab==='mb')B.innerHTML=`<button class="btn sm" id="addM">+ Add member</button><div class="tbl" style="margin-top:12px"><table><tr><th></th><th>Name</th><th>ID</th><th>Designation</th><th>Area</th><th></th></tr>${S.members.map(m=>`<tr><td><div class="av" style="width:36px;height:36px;font-size:12px;margin:0;border-width:2px;background-image:${/^(https:|\/_blob\/)/.test(m.photo||'')?`url('${esc(m.photo)}')`:'none'}">${m.photo?'':esc(ini(m.name))}</div></td><td>${esc(m.name)}</td><td>${esc(m.mid)}</td><td>${esc(m.designation)}</td><td>${esc(m.area)}</td><td><button class="btn ghost sm" data-ed="${esc(m.id)}">Edit</button> <button class="btn bad sm" data-dl="${esc(m.id)}">Delete</button></td></tr>`).join('')}</table></div>`;
+ if(S.tab==='hp'){const c={...DEF,...S.cfg};B.innerHTML=`<div class="f"><h3>President</h3><div><label>Name</label><input id="cn" value="${esc(c.name)}"></div><div><label>Designation</label><input id="ct" value="${esc(c.title)}"></div><div><label>Introduction</label><textarea id="cb" rows="3">${esc(c.bio)}</textarea></div><div><label>Leadership role / other info</label><textarea id="cx" rows="2">${esc(c.extra)}</textarea></div><div><label>Photo</label><input type="file" id="cp" accept="image/*"></div><h3>Homepage</h3><div><label>Hero title (optional)</label><input id="ch" value="${esc(c.heroTitle)}"></div><div><label>Hero text</label><textarea id="cs" rows="2">${esc(c.heroSub)}</textarea></div><h3>Private WhatsApp invite link</h3><div><label>Shown only to approved applicants (https://chat.whatsapp.com/…)</label><input id="cw" value="${esc(S.secret)}"></div><div class="err" id="ce"></div><button class="btn" id="cSave">Save changes</button></div>`}
+ B.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>decide(b.dataset.ap,true));B.querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>decide(b.dataset.rj,false));
+ const am=$('#addM');if(am)am.onclick=()=>memForm();B.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>memForm(S.members.find(m=>m.id===b.dataset.ed)));
+ B.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{if(confirm('Delete this member?'))await S.db.doc('members/'+b.dataset.dl).delete()});
+ const sv=$('#cSave');if(sv)sv.onclick=saveCfg}
+async function upload(f){if(!f)return null;if(!S.assets)throw Error('Photo upload is unavailable.');if(!f.type.startsWith('image/')||f.size>5e6)throw Error('Choose an image under 5 MB.');return (await S.assets.upload(f)).url}
+async function saveCfg(){try{const d={name:$('#cn').value.trim(),title:$('#ct').value.trim(),bio:$('#cb').value.trim(),extra:$('#cx').value.trim(),heroTitle:$('#ch').value.trim(),heroSub:$('#cs').value.trim(),photo:S.cfg.photo||''};
+ const u=await upload($('#cp').files[0]);if(u)d.photo=u;const w=$('#cw').value.trim();if(w&&!/^https:\/\/chat\.whatsapp\.com\//.test(w)){$('#ce').textContent='Link must start with https://chat.whatsapp.com/';return}
+ await S.db.doc('config/site').set(d);await S.db.doc('secret/whatsapp').set({link:w});toast('Saved ✔')}catch(e){$('#ce').textContent=e.message||'Save failed'}}
+function nextId(){const n=S.members.map(m=>parseInt((m.mid||'').replace(/\D/g,''))||0);return 'MG-'+String(Math.max(0,...n)+1).padStart(4,'0')}
+function memForm(m){const o=$('#admBody');m=m||{};o.innerHTML=`<div class="f"><h3>${m.id?'Edit':'Add'} member</h3><div><label>Full name *</label><input id="mn" value="${esc(m.name)}"></div><div class="row"><div style="flex:1"><label>Designation</label><input id="md" value="${esc(m.designation||'सदस्य')}"></div><div style="flex:1"><label>Membership ID</label><input id="mi" value="${esc(m.mid||nextId())}"></div></div><div><label>Area</label><input id="ma" value="${esc(m.area)}"></div><div><label>Mobile</label><input id="mp" value="${esc(m.phone)}"></div><label><input type="checkbox" id="ms" style="width:auto" ${m.showContact?'checked':''}> Show contact publicly (member approved)</label><div><label>Photo</label><input type="file" id="mf" accept="image/*"></div><div class="err" id="me"></div><div class="row"><button class="btn" id="mSave">Save</button><button class="btn ghost" id="mX">Cancel</button></div></div>`;
+ $('#mX').onclick=admView;$('#mSave').onclick=async()=>{try{const n=$('#mn').value.trim();if(n.length<2)throw Error('Name is required.');const d={name:n,designation:$('#md').value.trim(),mid:$('#mi').value.trim(),area:$('#ma').value.trim(),phone:$('#mp').value.trim(),showContact:$('#ms').checked,photo:m.photo||''};
+  const u=await upload($('#mf').files[0]);if(u)d.photo=u;m.id?await S.db.doc('members/'+m.id).set(d):await S.db.collection('members').add({...d,at:Date.now()});admView()}catch(e){$('#me').textContent=e.message}}}
+async function decide(id,ok){const a=S.apps.find(x=>x.id===id);if(!a)return;try{
+ if(ok){if(!S.secret){toast('Set the WhatsApp link first (Homepage tab).');return}
+  await S.db.doc('invites/'+id).set({status:'approved',link:S.secret,at:Date.now()});
+  await S.db.collection('members').add({name:a.name,designation:'सदस्य',mid:nextId(),area:a.area,phone:a.mobile,showContact:false,photo:'',at:Date.now()})}
+ else await S.db.doc('invites/'+id).set({status:'rejected',at:Date.now()});
+ await S.db.doc('applications/'+id).update({status:ok?'approved':'rejected'})}catch(e){toast('Action failed.')}}
+
+/* Boot */
+renderCfg();renderMembers();
+(async()=>{const timer=setTimeout(()=>{},10000);
+ const user=await claude.use('user');S.admin=!!(user&&await user.isOwner());S.uid=user?await user.id():null;
+ S.db=await claude.use('db');S.assets=S.admin?await claude.use('assets'):null;clearTimeout(timer);
+ if(!S.db){renderMembers();return}
+ const db=S.db,fail=()=>{};
+ db.doc('config/site').onSnapshot(s=>{S.cfg=s.exists?s.data():{};renderCfg()},fail);
+ db.collection('members').orderBy('at','asc').onSnapshot(s=>{S.members=s.docs.map(d=>({id:d.id,...d.data()}));renderMembers.o=0;renderMembers();if($('#admOv').classList.contains('on')&&S.tab!=='hp'&&!$('#mn'))admView()},fail);
+ if(S.uid){db.doc('invites/'+S.uid).onSnapshot(s=>{S.invite=s.exists?s.data():null;if($('#joinOv').classList.contains('on'))joinView()},fail);
+  db.doc('applications/'+S.uid).onSnapshot(s=>{S.mine=s.exists?s.data():null;if($('#joinOv').classList.contains('on'))joinView()},fail)}
+ if(S.admin){db.doc('secret/whatsapp').onSnapshot(s=>{S.secret=s.exists?(s.data().link||''):''},fail);
+  db.collection('applications').onSnapshot(s=>{if(!S.first)s.docChanges().forEach(c=>{if(c.type==='added'&&c.doc.data().status==='pending')toast('🔔 New join request: '+c.doc.data().name)});S.first=false;
+   S.apps=s.docs.map(d=>({id:d.id,...d.data()}));const p=S.apps.filter(a=>a.status==='pending').length;$('#adminBtn').innerHTML='Admin'+(p?`<span class="dot">${p}</span>`:'');renderMembers();if($('#admOv').classList.contains('on')&&['ov','rq'].includes(S.tab))admView()},fail)}
+})();
+</script></body></html>
