@@ -114,6 +114,23 @@ export default async (req) => {
       }
       return J({ ok: true }, 201);
     }
+    if (route === 'contact' && M === 'POST') {
+      const b = await readBody(req);
+      const name = trim(b.name, 80), subject = trim(b.subject, 100), message = trim(b.message, 500);
+      const phone = normPhone(b.mobile), key = trim(b.key, 80);
+      if (name.length < 2 || !phone || subject.length < 3 || message.length < 10) return bad('Please check the form fields');
+      const first = await db.get('messages', []);
+      if (key && first.some((x) => x.key === key)) return J({ ok: true, duplicate: true }); // double tap / retry
+      if (first.length >= 1000) return bad('Inbox is full. Please try again later.', 429);
+      const item = { id: crypto.randomUUID(), key, name, phone, subject, message, at: now(), read: false };
+      let saved = false;
+      for (let attempt = 0; attempt < 3 && !saved; attempt++) {
+        const list = await db.get('messages', []);
+        if (!list.some((x) => x.id === item.id)) { list.unshift(item); await db.set('messages', list); }
+        saved = (await db.get('messages', [])).some((x) => x.id === item.id); // read back: confirm it is really stored
+      }
+      return saved ? J({ ok: true, id: item.id }, 201) : bad('Could not save the message', 500);
+    }
     if (route === 'login' && M === 'POST') {
       const { password } = await readBody(req);
       if (!env('ADMIN_PASSWORD') || !env('SESSION_SECRET'))
@@ -178,6 +195,15 @@ export default async (req) => {
         await db.set('members', list);
         return J({ ok: true });
       }
+    }
+
+    if (seg[1] === 'messages') {
+      const list = await db.get('messages', []);
+      if (M === 'GET' && !seg[2]) return J(list);
+      const i = list.findIndex((x) => x.id === seg[2]);
+      if (i < 0) return bad('Message not found', 404);
+      if (M === 'PUT') { list[i].read = !!(await readBody(req)).read; await db.set('messages', list); return J(list[i]); }
+      if (M === 'DELETE') { list.splice(i, 1); await db.set('messages', list); return J({ ok: true }); }
     }
 
     if (seg[1] === 'requests') {
