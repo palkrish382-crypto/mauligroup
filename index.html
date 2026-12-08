@@ -77,6 +77,9 @@ html[lang=hi] .wl{letter-spacing:.06em;text-transform:none;font-size:15px}html[l
 .admb svg{width:17px;height:17px}.admb:hover{transform:translateY(-1px);border-color:#ffd36b;box-shadow:0 14px 28px -10px #000,0 0 22px -6px #f4a30088,inset 0 1px 0 #ffd36b55}.admb:active{transform:scale(.97)}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 footer div+div{margin-top:4px}
+.thx{text-align:center;padding:6px 0 4px}.thx h4{font:600 20px 'Playfair Display','Noto Serif Devanagari',serif;color:var(--mar);margin:14px 0 8px;line-height:1.3}.thx p{color:var(--mut);font-size:14.5px}
+.tick{width:72px;height:72px}.tick circle{fill:none;stroke:#1f9d55;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:dr .6s forwards}.tick path{fill:none;stroke:#1f9d55;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .4s .5s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.okchip{display:inline-block;margin-top:12px;background:#1f9d5522;color:#1f8f4e;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style></head><body>
 
@@ -146,11 +149,11 @@ let MEMBERS=[]; /* loaded from the database via the API */
 /* ================================== */
 
 const T={
- en:{ct:'Contact Us',ctd:'Message us on WhatsApp',csub:'Subject',cmsg:'Message',csend:'Send on WhatsApp',cok:'WhatsApp is opening with your message. Tap Send there to deliver it.',copen:'Open WhatsApp again',ce1:'Enter a subject (at least 3 characters).',ce2:'Write a message (at least 10 characters).',rights:'All Rights Reserved.',credit:'Web App Designed & Developed by Krish Pal.',wag:'Join our WhatsApp Group',wagd:'Official Mauli Group community',consent:'I agree to receive WhatsApp notices from Mauli Group.',e5:'Could not send the request. Please try again.',hl1:'Founder & President, Mauli Group',hl3:'Founder & President, Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',brand:'Mauli Group',brandU:'MAULI GROUP',loc:'Santosh Bhuvan, Nalasopara (E)',org:'Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',yuva:'Yuva Adhyaksh, Bahujan Vikas Aaghadi',call:'Call',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'Welcome to',pl:'',enter:'Enter Dashboard',pres:'President',presd:'Know our leader',members:'Members',memd:'Search our family',area:'Area',explore:'Explore',join:'Join Mauli Group',joind:'Send a membership request',joinS:'Join',notices:'Notices',nonotice:'No notices yet. Updates from the group will appear here.',home:'Home',search:'Search by name, ID or area',nomem:'No members match your search.',presLine:'Founder & President',
-  fn:'Full name',fm:'Mobile number (10 digits)',fa:'Area',fi:'Short introduction',send:'Send request',close:'Close',e1:'Enter your full name.',e2:'Enter a valid 10-digit mobile number.',e3:'Enter your area.',e4:'Write at least 10 characters about yourself.',ok:'Request received. The admin will review it and share the WhatsApp group link after approval.'},
+ en:{ct:'Contact Us',ctd:'Send us a message',csub:'Subject',cmsg:'Message',submit:'Submit',subing:'Submitting…',subok:'Submitted Successfully!',subfail:'Submission failed. Please try again.',thx:'Thank You! Your Form Has Been Successfully Submitted.',thx2:'Thank you for contacting Mauli Group. We have received your details and will get back to you soon.',ce1:'Enter a subject (at least 3 characters).',ce2:'Write a message (at least 10 characters).',rights:'All Rights Reserved.',credit:'Web App Designed & Developed by Krish Pal.',wag:'Join our WhatsApp Group',wagd:'Official Mauli Group community',consent:'I agree to receive WhatsApp notices from Mauli Group.',e5:'Could not send the request. Please try again.',hl1:'Founder & President, Mauli Group',hl3:'Founder & President, Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',brand:'Mauli Group',brandU:'MAULI GROUP',loc:'Santosh Bhuvan, Nalasopara (E)',org:'Mauli Group Bhajipala Vyapari Kamgar & Mathadi Social Organization',yuva:'Yuva Adhyaksh, Bahujan Vikas Aaghadi',call:'Call',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'Welcome to',pl:'',enter:'Enter Dashboard',pres:'President',presd:'Know our leader',members:'Members',memd:'Search our family',area:'Area',explore:'Explore',join:'Join Mauli Group',joind:'Send a membership request',joinS:'Join',notices:'Notices',nonotice:'No notices yet. Updates from the group will appear here.',home:'Home',search:'Search by name, ID or area',nomem:'No members match your search.',presLine:'Founder & President',
+  fn:'Full name',fm:'Mobile number (10 digits)',fa:'Area',fi:'Short introduction',send:'Submit',close:'Close',e1:'Enter your full name.',e2:'Enter a valid 10-digit mobile number.',e3:'Enter your area.',e4:'Write at least 10 characters about yourself.',ok:'Request received. The admin will review it and share the WhatsApp group link after approval.'},
  /* Hindi translations (the only place with Devanagari text) */
- hi:{ct:'संपर्क करें',ctd:'WhatsApp पर हमें संदेश भेजें',csub:'विषय',cmsg:'संदेश',csend:'WhatsApp पर भेजें',cok:'आपके संदेश के साथ WhatsApp खुल रहा है। वहाँ Send दबाकर भेजें।',copen:'WhatsApp फिर से खोलें',ce1:'कम से कम 3 अक्षरों का विषय लिखें।',ce2:'कम से कम 10 अक्षरों का संदेश लिखें।',rights:'सर्वाधिकार सुरक्षित।',credit:'वेब ऐप डिज़ाइन और विकास: कृष पाल।',wag:'हमारे WhatsApp ग्रुप से जुड़ें',wagd:'माऊली ग्रुप का आधिकारिक ग्रुप',consent:'मैं माऊली ग्रुप से WhatsApp सूचनाएँ प्राप्त करने के लिए सहमत हूँ।',e5:'अनुरोध नहीं भेजा जा सका। कृपया फिर कोशिश करें।',hl1:'माऊली ग्रुप संस्थापक व अध्यक्ष',hl3:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था संस्थापक व अध्यक्ष',brand:'माऊली ग्रुप',brandU:'माऊली ग्रुप',loc:'संतोष भुवन, नालासोपारा (पूर्व)',org:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था',yuva:'युवा अध्यक्ष, बहुजन विकास आघाडी',call:'कॉल करें',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'स्वागत है',pl:'',enter:'डैशबोर्ड खोलें',pres:'अध्यक्ष',presd:'हमारे नेता को जानें',members:'सदस्य',memd:'हमारे परिवार को खोजें',area:'क्षेत्र',explore:'देखें',join:'माऊली ग्रुप से जुड़ें',joind:'सदस्यता का अनुरोध भेजें',joinS:'जुड़ें',notices:'सूचनाएँ',nonotice:'अभी कोई सूचना नहीं है। ग्रुप की जानकारी यहाँ दिखेगी।',home:'होम',search:'नाम, ID या क्षेत्र से खोजें',nomem:'खोज से कोई सदस्य नहीं मिला।',presLine:'संस्थापक व अध्यक्ष',
-  fn:'पूरा नाम',fm:'मोबाइल नंबर (10 अंक)',fa:'क्षेत्र',fi:'छोटा परिचय',send:'अनुरोध भेजें',close:'बंद करें',e1:'अपना पूरा नाम लिखें।',e2:'सही 10 अंकों का मोबाइल नंबर लिखें।',e3:'अपना क्षेत्र लिखें।',e4:'अपने बारे में कम से कम 10 अक्षर लिखें।',ok:'अनुरोध मिल गया। Admin जाँच के बाद मंज़ूरी देंगे और WhatsApp ग्रुप का लिंक भेजेंगे।'}
+ hi:{ct:'संपर्क करें',ctd:'हमें संदेश भेजें',csub:'विषय',cmsg:'संदेश',submit:'जमा करें',subing:'जमा हो रहा है…',subok:'सफलतापूर्वक जमा हुआ!',subfail:'जमा नहीं हो सका। कृपया फिर कोशिश करें।',thx:'धन्यवाद! आपका फ़ॉर्म सफलतापूर्वक जमा हो गया है।',thx2:'माऊली ग्रुप से संपर्क करने के लिए धन्यवाद। हमें आपकी जानकारी मिल गई है और हम जल्द ही आपसे संपर्क करेंगे।',ce1:'कम से कम 3 अक्षरों का विषय लिखें।',ce2:'कम से कम 10 अक्षरों का संदेश लिखें।',rights:'सर्वाधिकार सुरक्षित।',credit:'वेब ऐप डिज़ाइन और विकास: कृष पाल।',wag:'हमारे WhatsApp ग्रुप से जुड़ें',wagd:'माऊली ग्रुप का आधिकारिक ग्रुप',consent:'मैं माऊली ग्रुप से WhatsApp सूचनाएँ प्राप्त करने के लिए सहमत हूँ।',e5:'अनुरोध नहीं भेजा जा सका। कृपया फिर कोशिश करें।',hl1:'माऊली ग्रुप संस्थापक व अध्यक्ष',hl3:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था संस्थापक व अध्यक्ष',brand:'माऊली ग्रुप',brandU:'माऊली ग्रुप',loc:'संतोष भुवन, नालासोपारा (पूर्व)',org:'माऊली ग्रुप भाजीपाला व्यापारी कामगार व माथाडी सामाजिक संस्था',yuva:'युवा अध्यक्ष, बहुजन विकास आघाडी',call:'कॉल करें',wa:'WhatsApp',insta:'Instagram',fb:'Facebook',welcome:'स्वागत है',pl:'',enter:'डैशबोर्ड खोलें',pres:'अध्यक्ष',presd:'हमारे नेता को जानें',members:'सदस्य',memd:'हमारे परिवार को खोजें',area:'क्षेत्र',explore:'देखें',join:'माऊली ग्रुप से जुड़ें',joind:'सदस्यता का अनुरोध भेजें',joinS:'जुड़ें',notices:'सूचनाएँ',nonotice:'अभी कोई सूचना नहीं है। ग्रुप की जानकारी यहाँ दिखेगी।',home:'होम',search:'नाम, ID या क्षेत्र से खोजें',nomem:'खोज से कोई सदस्य नहीं मिला।',presLine:'संस्थापक व अध्यक्ष',
+  fn:'पूरा नाम',fm:'मोबाइल नंबर (10 अंक)',fa:'क्षेत्र',fi:'छोटा परिचय',send:'जमा करें',close:'बंद करें',e1:'अपना पूरा नाम लिखें।',e2:'सही 10 अंकों का मोबाइल नंबर लिखें।',e3:'अपना क्षेत्र लिखें।',e4:'अपने बारे में कम से कम 10 अक्षर लिखें।',ok:'अनुरोध मिल गया। Admin जाँच के बाद मंज़ूरी देंगे और WhatsApp ग्रुप का लिंक भेजेंगे।'}
 };
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L='en';try{const v=localStorage.getItem('mg_lang');if(v==='hi'||v==='en')L=v}catch(e){}
@@ -195,10 +198,10 @@ function joinForm(){$('#jb').innerHTML=`<div class="fld"><label>${tr('fn')}</lab
  $('#js').onclick=async()=>{const n=$('#jn').value.trim(),m=$('#jm').value.replace(/[\s-]/g,'').replace(/^(\+91|0)/,''),a=$('#ja').value.trim(),i=$('#ji').value.trim();
   const e=n.length<2?'e1':!/^[6-9]\d{9}$/.test(m)?'e2':a.length<2?'e3':i.length<10?'e4':'';
   if(e){$('#je').textContent=tr(e);return}
-  $('#js').disabled=true;
+  $('#js').disabled=true;$('#js').textContent=tr('subing');$('#je').textContent='';
   try{const r=await fetch(API+'join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,mobile:m,area:a,intro:i,consent:$('#jx').checked})});if(!r.ok)throw new Error('failed');
-   $('#jb').innerHTML=`<p style="margin:12px 0 18px">&#9989; ${tr('ok')}</p><button class="btn" id="jc2">${tr('close')}</button>`;$('#jc2').onclick=()=>$('#sh').classList.remove('on')}
-  catch(x){$('#je').textContent=tr('e5');$('#js').disabled=false}}}
+   thanks($('#jb'),()=>$('#sh').classList.remove('on'))}
+  catch(x){$('#je').textContent=tr('subfail');$('#js').disabled=false;$('#js').textContent=tr('send')}}}
 
 /* ===== Backend API + admin console ===== */
 /* Leave API_BASE empty on Netlify. If this page is hosted elsewhere (for example GitHub Pages),
@@ -206,7 +209,7 @@ function joinForm(){$('#jb').innerHTML=`<div class="fld"><label>${tr('fn')}</lab
 const API_BASE='';
 const API=API_BASE+'/.netlify/functions/api/';
 let TOKEN='';try{TOKEN=sessionStorage.getItem('mg_tok')||''}catch(e){}
-const A={tab:'members',members:[],requests:[],notices:[],open:null,q:'',msg:'',mode:'all',pick:new Set(),key:'',photo:'',timer:0};
+const A={tab:'members',members:[],requests:[],messages:[],notices:[],open:null,q:'',msg:'',mode:'all',pick:new Set(),key:'',photo:'',timer:0};
 const fmt=d=>new Date(d).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
 const note=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>e.style.display='none',4500)};
 const adm=$('#adm'),abody=()=>$('#admBody');
@@ -229,11 +232,11 @@ function admLogin(msg){
 
 async function admShow(tab){
  if(tab)A.tab=tab;clearInterval(A.timer);
- try{[A.members,A.requests]=await Promise.all([api('admin/members'),api('admin/requests')])}
+ try{[A.members,A.requests,A.messages]=await Promise.all([api('admin/members'),api('admin/requests'),api('admin/messages')])}
  catch(e){if(!TOKEN)return admLogin('Please sign in again.');abody().innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
- $('#admTabs').innerHTML=[['members','Members'],['requests','Join requests'],['notice','Notice board'],['history','Notice history']].map(([k,l])=>`<button class="${A.tab===k?'on':''}" data-t="${k}">${l}${k==='requests'&&A.requests.length?`<span class="dot">${A.requests.length}</span>`:''}</button>`).join('')+'<button data-t="out">Sign out</button>';
+ $('#admTabs').innerHTML=[['members','Members'],['requests','Join requests'],['messages','Messages'],['notice','Notice board'],['history','Notice history']].map(([k,l])=>`<button class="${A.tab===k?'on':''}" data-t="${k}">${l}${k==='requests'&&A.requests.length?`<span class="dot">${A.requests.length}</span>`:''}${k==='messages'&&A.messages.filter(x=>!x.read).length?`<span class="dot">${A.messages.filter(x=>!x.read).length}</span>`:''}</button>`).join('')+'<button data-t="out">Sign out</button>';
  $('#admTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='out'){TOKEN='';try{sessionStorage.removeItem('mg_tok')}catch(e){}admLogin()}else admShow(b.dataset.t)});
- ({members:vMembers,requests:vRequests,notice:vNotice,history:vHistory})[A.tab]()}
+ ({members:vMembers,requests:vRequests,messages:vMessages,notice:vNotice,history:vHistory})[A.tab]()}
 
 /* ---- members ---- */
 function vMembers(){
@@ -263,6 +266,12 @@ function vRequests(){
  abody().querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const r=A.requests.find(x=>x.id===b.dataset.a);vForm({name:r.name,phone:r.phone,address:r.area,optIn:r.consent},r.id)});
  abody().querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{try{await api('admin/requests/'+b.dataset.x,{method:'DELETE'});admShow('requests')}catch(e){note(e.message)}})}
 
+/* ---- contact messages ---- */
+function vMessages(){
+ abody().innerHTML=A.messages.length?A.messages.map(m=>`<div class="nc" style="cursor:default${m.read?'':';border-color:#f4a300'}"><small class="mut">${fmt(m.at)} &bull; ${m.read?'Read':'<b class="no">New</b>'}</small><p><b>${esc(m.subject)}</b></p><p>${esc(m.message)}</p><div class="chips"><span>${esc(m.name)}</span><span><a href="tel:+${esc(m.phone)}" style="color:inherit">+${esc(m.phone)}</a></span></div><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn sm" data-mr="${esc(m.id)}">${m.read?'Mark unread':'Mark read'}</button><a class="btn g sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(m.phone)}">Reply on WhatsApp</a><button class="btn g sm" data-md="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="mut">No messages yet.</p>';
+ abody().querySelectorAll('[data-mr]').forEach(b=>b.onclick=async()=>{const m=A.messages.find(x=>x.id===b.dataset.mr);try{await api('admin/messages/'+m.id,{method:'PUT',body:{read:!m.read}});admShow('messages')}catch(e){note(e.message)}});
+ abody().querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this message?'))return;try{await api('admin/messages/'+b.dataset.md,{method:'DELETE'});admShow('messages')}catch(e){note(e.message)}})}
+
 /* ---- notice board ---- */
 function vNotice(){
  const el=A.members.filter(m=>m.optIn);
@@ -289,20 +298,25 @@ async function vHistory(){
  if(A.open){try{const n=await api('admin/notices/'+A.open),d=$('#det');if(d){d.innerHTML=`<table><tr><th>Member</th><th>Mobile</th><th>Status</th><th>Detail</th></tr>${n.recipients.map(r=>`<tr><td>${esc(r.name)}</td><td>+${esc(r.phone)}</td><td class="${r.state==='failed'?'no':'ok'}">${esc(r.state)}</td><td>${esc(r.error)}</td></tr>`).join('')}</table>${n.failed&&n.status==='done'?'<button class="btn sm" id="rt" style="margin-top:10px">Retry failed</button>':''}`;const rt=$('#rt');if(rt)rt.onclick=async()=>{rt.disabled=true;try{await api(`admin/notices/${n.id}/retry`,{method:'POST'});note('Retrying failed messages');vHistory()}catch(e){note(e.message);rt.disabled=false}}}}catch(e){}}
  if(A.notices.some(n=>n.status!=='done'))A.timer=setInterval(()=>{if(adm.classList.contains('on')&&A.tab==='history')vHistory()},6000)}
 
-/* contact form: opens WhatsApp with a ready-to-send message for the admin number */
-const WA_NUMBER='917767048859';
+/* shared success screen shown only after the server confirms the submission was saved */
+function thanks(el,onClose){
+ el.innerHTML=`<div class="thx"><svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/></svg><h4>${tr('thx')}</h4><p>${tr('thx2')}</p><span class="okchip">${tr('subok')}</span><div style="margin-top:18px"><button class="btn" id="thxc">${tr('close')}</button></div></div>`;
+ $('#thxc').onclick=onClose}
+/* contact form: submits to the backend (saved for the admin) */
 function contactForm(){
- $('#cb').innerHTML=`<div class="fld"><label>${tr('fn')}</label><input id="cn1" maxlength="80" autocomplete="name"></div><div class="fld"><label>${tr('fm')}</label><input id="cm1" inputmode="tel" maxlength="14" autocomplete="tel"></div><div class="fld"><label>${tr('csub')}</label><input id="cs1" maxlength="100"></div><div class="fld"><label>${tr('cmsg')}</label><textarea id="cx1" rows="4" maxlength="500"></textarea></div><div class="err" id="ce1" role="alert"></div><div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="cgo">${tr('csend')}</button><button class="btn g" id="cc1">${tr('close')}</button></div>`;
+ const key=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(); /* stops double submissions */
+ $('#cb').innerHTML=`<div class="fld"><label>${tr('fn')}</label><input id="cn1" maxlength="80" autocomplete="name"></div><div class="fld"><label>${tr('fm')}</label><input id="cm1" inputmode="tel" maxlength="14" autocomplete="tel"></div><div class="fld"><label>${tr('csub')}</label><input id="cs1" maxlength="100"></div><div class="fld"><label>${tr('cmsg')}</label><textarea id="cx1" rows="4" maxlength="500"></textarea></div><div class="err" id="ce1" role="alert"></div><div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="cgo">${tr('submit')}</button><button class="btn g" id="cc1">${tr('close')}</button></div>`;
  $('#cc1').onclick=()=>$('#cts').classList.remove('on');
- $('#cgo').onclick=()=>{
+ $('#cgo').onclick=async()=>{
   const n=$('#cn1').value.trim(),m=$('#cm1').value.replace(/[\s-]/g,'').replace(/^(\+91|0)/,''),su=$('#cs1').value.trim(),ms=$('#cx1').value.trim();
   const e=n.length<2?'e1':!/^[6-9]\d{9}$/.test(m)?'e2':su.length<3?'ce1':ms.length<10?'ce2':'';
   if(e){$('#ce1').textContent=tr(e);return}
-  const text=`*New enquiry - Mauli Group*\n\n*Name:* ${n}\n*Mobile:* +91 ${m}\n*Subject:* ${su}\n*Message:* ${ms}`;
-  const url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-  const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href=url;
-  $('#cb').innerHTML=`<p style="margin:12px 0 18px">&#9989; ${tr('cok')}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="text-decoration:none" href="${url}" target="_blank" rel="noopener">${tr('copen')}</a><button class="btn g" id="cc2">${tr('close')}</button></div>`;
-  $('#cc2').onclick=()=>$('#cts').classList.remove('on')}}
+  $('#cgo').disabled=true;$('#cgo').textContent=tr('subing');$('#ce1').textContent='';
+  try{
+   const r=await fetch(API+'contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,mobile:m,subject:su,message:ms,key})});
+   if(!r.ok)throw new Error('failed');
+   thanks($('#cb'),()=>$('#cts').classList.remove('on'))}
+  catch(x){$('#ce1').textContent=tr('subfail');$('#cgo').disabled=false;$('#cgo').textContent=tr('submit')}}}
 $$('[data-contact]').forEach(b=>b.onclick=()=>{contactForm();$('#cts').classList.add('on')});
 $('#cts').onclick=e=>{if(e.target.id==='cts')$('#cts').classList.remove('on')};
 
