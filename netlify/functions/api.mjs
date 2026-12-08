@@ -1,13 +1,42 @@
 // Mauli Group API: members, join requests, notices, WhatsApp webhook.
 import crypto from 'node:crypto';
 import {
-  db, blobs, J, cors, env, sleep, eq, makeToken, checkToken, sigFor, normPhone, counts,
+  db, blobs, J, cors, env, sleep, eq, makeToken, checkToken, sigFor, normPhone, counts, waSend, smsSend, callmebotSend,
 } from '../lib/core.mjs';
 
 const bad = (m, s = 400) => J({ error: m }, s);
 const trim = (v, n) => String(v ?? '').trim().slice(0, n);
 const readBody = async (req) => { try { return await req.json(); } catch { return {}; } };
 const now = () => new Date().toISOString();
+
+/* Forward a new lead to the admin's number by WhatsApp AND SMS (server-side; the visitor never sees either).
+   Never blocks or breaks the form: each result is stored with the lead so the admin can see it and resend. */
+async function notifyAdmin(waText, smsText) {
+  const to = normPhone(env('ADMIN_NOTIFY_PHONE') || '917767048859');
+  const timeout = (p) => Promise.race([p, sleep(7000).then(() => 'failed: Timed out')]);
+  const viaWhatsApp = async () => {
+    const official = env('WHATSAPP_TOKEN') && env('WHATSAPP_PHONE_NUMBER_ID') ? await waSend(to, waText) : { ok: false, error: 'not configured' };
+    if (official.ok) return 'sent';
+    const cmb = await callmebotSend(to, waText); // free fallback when the official API is missing or fails
+    if (cmb.ok) return 'sent (CallMeBot)';
+    const errs = [official, cmb].filter((r) => r.error !== 'not configured').map((r) => r.error);
+    return errs.length ? 'failed: ' + errs.join(' / ') : 'not configured';
+  };
+  const viaSms = async () => {
+    const r = await smsSend(to, smsText);
+    return r.ok ? 'sent' : r.error === 'not configured' ? 'not configured' : 'failed: ' + r.error;
+  };
+  const [whatsapp, sms] = await Promise.all([timeout(viaWhatsApp()), timeout(viaSms())]);
+  return { whatsapp, sms };
+}
+const leadAlert = (m) => notifyAdmin(
+  `New enquiry | Name: ${m.name} | Mobile: +${m.phone} | Subject: ${m.subject} | Message: ${m.message}`,
+  `Mauli Group enquiry from ${m.name} (+${m.phone}). Subject: ${m.subject}. ${m.message}`);
+async function recordNotify(listKey, id, status) {
+  const list = await db.get(listKey, []);
+  const x = list.find((m) => m.id === id);
+  if (x) { x.notify = status; await db.set(listKey, list); }
+}
 const RANK = { queued: 0, accepted: 1, delivered: 2, read: 3 };
 
 /* ---- members ---- */
@@ -109,8 +138,12 @@ export default async (req) => {
       const list = await db.get('requests', []);
       if (list.length >= 500) return bad('Too many pending requests. Please try later.', 429);
       if (!list.some((x) => x.phone === phone)) {
-        list.push({ id: crypto.randomUUID(), name, phone, area, intro, consent: !!b.consent, at: now() });
+        const id = crypto.randomUUID();
+        list.push({ id, name, phone, area, intro, consent: !!b.consent, at: now() });
         await db.set('requests', list);
+        await recordNotify('requests', id, await notifyAdmin(
+          `New join request | Name: ${name} | Mobile: +${phone} | Area: ${area} | About: ${intro}`,
+          `Mauli Group join request from ${name} (+${phone}), ${area}. ${intro}`));
       }
       return J({ ok: true }, 201);
     }
@@ -129,7 +162,9 @@ export default async (req) => {
         if (!list.some((x) => x.id === item.id)) { list.unshift(item); await db.set('messages', list); }
         saved = (await db.get('messages', [])).some((x) => x.id === item.id); // read back: confirm it is really stored
       }
-      return saved ? J({ ok: true, id: item.id }, 201) : bad('Could not save the message', 500);
+      if (!saved) return bad('Could not save the message', 500);
+      await recordNotify('messages', item.id, await leadAlert(item));
+      return J({ ok: true, id: item.id }, 201);
     }
     if (route === 'login' && M === 'POST') {
       const { password } = await readBody(req);
@@ -158,6 +193,9 @@ export default async (req) => {
     /* ----- admin only ----- */
     if (seg[0] !== 'admin') return bad('Not found', 404);
     if (!checkToken((req.headers.get('authorization') || '').replace(/^Bearer /, ''))) return bad('Please sign in again', 401);
+
+    if (seg[1] === 'test-alert' && M === 'POST')
+      return J(await notifyAdmin('Mauli Group test alert: your WhatsApp alerts are working.', 'Mauli Group test alert: your SMS alerts are working.'));
 
     if (seg[1] === 'members') {
       const list = await db.get('members', []);
@@ -202,6 +240,7 @@ export default async (req) => {
       if (M === 'GET' && !seg[2]) return J(list);
       const i = list.findIndex((x) => x.id === seg[2]);
       if (i < 0) return bad('Message not found', 404);
+      if (M === 'POST' && seg[3] === 'notify') { list[i].notify = await leadAlert(list[i]); await db.set('messages', list); return J(list[i]); }
       if (M === 'PUT') { list[i].read = !!(await readBody(req)).read; await db.set('messages', list); return J(list[i]); }
       if (M === 'DELETE') { list.splice(i, 1); await db.set('messages', list); return J({ ok: true }); }
     }
