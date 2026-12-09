@@ -76,6 +76,7 @@ html[lang=hi] .wl{letter-spacing:.06em;text-transform:none;font-size:15px}html[l
 .admb{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 20px 10px 16px;border-radius:999px;border:1px solid #f4a30099;background:linear-gradient(135deg,#2c2318,#120e0a);color:#ffd36b;font:600 13.5px Poppins,sans-serif;letter-spacing:.06em;box-shadow:0 10px 24px -10px #000,inset 0 1px 0 #ffd36b33;transition:transform .2s,box-shadow .2s,border-color .2s}
 .admb svg{width:17px;height:17px}.admb:hover{transform:translateY(-1px);border-color:#ffd36b;box-shadow:0 14px 28px -10px #000,0 0 22px -6px #f4a30088,inset 0 1px 0 #ffd36b55}.admb:active{transform:scale(.97)}
 .admbox{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.admbox .admb{margin-top:0}
+.admfab{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:40;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#2c2318,#120e0a);color:var(--gold2);border:1px solid #f4a30099;box-shadow:0 10px 24px -8px #000;place-items:center}.admfab svg{width:24px;height:24px}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 footer div+div{margin-top:4px}
 .thx{text-align:center;padding:6px 0 4px}.thx h4{font:600 20px 'Playfair Display','Noto Serif Devanagari',serif;color:var(--mar);margin:14px 0 8px;line-height:1.3}.thx p{color:var(--mut);font-size:14.5px}
@@ -132,6 +133,7 @@ footer div+div{margin-top:4px}
   </div>
   <h3 class="sec" data-i="notices"></h3>
   <div class="notice" data-i="nonotice"></div>
+  <div style="text-align:center"><button type="button" class="admb" id="admHome" aria-label="Admin login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Admin</button></div>
   <footer><div>&copy; 2026 <span data-i="brand"></span>. <span data-i="rights"></span></div><div data-i="credit"></div></footer>
  </section>
 
@@ -154,6 +156,7 @@ footer div+div{margin-top:4px}
  <aside class="admside"><div class="brand"><span class="bm">M</span>Mauli Group<small>Admin</small></div><div id="admNav" style="display:contents"></div></aside>
  <div class="admmain"><header class="admtop"><b id="admTitle" class="admt">Admin</b><div class="admbtns"><button class="btn g sm" id="admX">&larr; Site</button><button class="btn g sm" id="admOut">Sign out</button></div></header><div id="admBody"></div></div>
 </div>
+<button type="button" class="admfab" id="admFab" style="display:none" aria-label="Open admin panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="cts"><div class="box" role="dialog" aria-modal="true"><h3 data-i="ct" style="color:var(--mar);font-size:22px"></h3><div id="cb"></div></div></div>
 <div class="sheet" id="sh"><div class="box" role="dialog" aria-modal="true"><h3 data-i="join" style="color:var(--mar);font-size:22px"></h3><div id="jb"></div></div></div>
@@ -244,9 +247,11 @@ async function loadMembers(){try{MEMBERS=await api('members');render()}catch(e){
 
 const openAdm=e=>{e.preventDefault();enter();adm.classList.add('on');TOKEN?admShow():admLogin()};
 $('#admLink2').onclick=openAdm;
-function syncAdminBox(on){const b=$('#admBox');if(b)b.style.display=on?'flex':'none'}
+function syncAdminBox(on){const b=$('#admBox');if(b)b.style.display=on?'flex':'none';const f=$('#admFab');if(f)f.style.display=on?'grid':'none'}
 $('#admOpen').onclick=()=>{adm.classList.add('on');admShow('ov')};
-$('#admX').onclick=()=>{adm.classList.remove('on');clearInterval(A.timer)};
+$('#admFab').onclick=()=>{adm.classList.add('on');admShow()};
+$('#admHome').onclick=openAdm;
+$('#admX').onclick=()=>{adm.classList.remove('on');clearInterval(A.timer);loadMembers()};
 $('#admOut').onclick=()=>{TOKEN='';try{localStorage.removeItem('mg_tok')}catch(e){}syncAdminBox(false);admLogin()};
 const NAV=[['ov','Overview'],['members','Members'],['inbox','Inbox'],['notices','Notices']];
 const SVG={
