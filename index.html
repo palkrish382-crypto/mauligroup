@@ -75,6 +75,7 @@ html[lang=hi] .wl{letter-spacing:.06em;text-transform:none;font-size:15px}html[l
 .tile.wa{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;text-decoration:none;color:inherit;border-color:#25D36666}.tile.wa .ic{background:#25D36624}.tile.wa svg{width:24px;height:24px}
 .admb{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 20px 10px 16px;border-radius:999px;border:1px solid #f4a30099;background:linear-gradient(135deg,#2c2318,#120e0a);color:#ffd36b;font:600 13.5px Poppins,sans-serif;letter-spacing:.06em;box-shadow:0 10px 24px -10px #000,inset 0 1px 0 #ffd36b33;transition:transform .2s,box-shadow .2s,border-color .2s}
 .admb svg{width:17px;height:17px}.admb:hover{transform:translateY(-1px);border-color:#ffd36b;box-shadow:0 14px 28px -10px #000,0 0 22px -6px #f4a30088,inset 0 1px 0 #ffd36b55}.admb:active{transform:scale(.97)}
+.admbox{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.admbox .admb{margin-top:0}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 footer div+div{margin-top:4px}
 .thx{text-align:center;padding:6px 0 4px}.thx h4{font:600 20px 'Playfair Display','Noto Serif Devanagari',serif;color:var(--mar);margin:14px 0 8px;line-height:1.3}.thx p{color:var(--mut);font-size:14.5px}
@@ -143,6 +144,7 @@ footer div+div{margin-top:4px}
  <section class="scr" id="s-pres">
   <div class="pfull"><div class="top"><div class="ph" id="pPh"></div><h2 id="pName"></h2><small id="pRole"></small></div>
   <div class="body"><p class="org" data-i="org"></p><p id="pBio"></p><div class="acts"></div></div></div>
+  <div class="card admbox" id="admBox" style="display:none"><div><b>Admin panel</b><br><small class="mut">You are signed in. Manage members, messages and notices.</small></div><button type="button" class="admb" id="admOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Open Admin</button></div>
  </section>
 </main>
 
@@ -236,14 +238,16 @@ const adm=$('#adm'),abody=()=>TARGET||$('#admBody');
 async function api(path,opt={}){
  const r=await fetch(API+path,{method:opt.method||'GET',headers:{'content-type':'application/json',...(TOKEN?{authorization:'Bearer '+TOKEN}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
  const j=await r.json().catch(()=>({}));
- if(r.status===401&&TOKEN){TOKEN='';try{localStorage.removeItem('mg_tok')}catch(e){}}
+ if(r.status===401&&TOKEN){TOKEN='';try{localStorage.removeItem('mg_tok')}catch(e){}syncAdminBox(false)}
  if(!r.ok)throw new Error(j.error||'Request failed');return j}
 async function loadMembers(){try{MEMBERS=await api('members');render()}catch(e){}}
 
 const openAdm=e=>{e.preventDefault();enter();adm.classList.add('on');TOKEN?admShow():admLogin()};
 $('#admLink2').onclick=openAdm;
+function syncAdminBox(on){const b=$('#admBox');if(b)b.style.display=on?'flex':'none'}
+$('#admOpen').onclick=()=>{adm.classList.add('on');admShow('ov')};
 $('#admX').onclick=()=>{adm.classList.remove('on');clearInterval(A.timer)};
-$('#admOut').onclick=()=>{TOKEN='';try{localStorage.removeItem('mg_tok')}catch(e){}admLogin()};
+$('#admOut').onclick=()=>{TOKEN='';try{localStorage.removeItem('mg_tok')}catch(e){}syncAdminBox(false);admLogin()};
 const NAV=[['ov','Overview'],['members','Members'],['inbox','Inbox'],['notices','Notices']];
 const SVG={
  ov:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
@@ -263,7 +267,7 @@ async function admShow(tab){
  clearInterval(A.timer);TARGET=null;
  try{[A.members,A.requests,A.messages,A.notices]=await Promise.all([api('admin/members'),api('admin/requests'),api('admin/messages'),api('admin/notices')])}
  catch(e){if(!TOKEN)return admLogin('Please sign in again.');$('#admBody').innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
- adm.classList.remove('locked');
+ adm.classList.remove('locked');syncAdminBox(true);
  const badge=A.messages.filter(x=>!x.read).length+A.requests.length;
  $('#admNav').innerHTML=NAV.map(([k,l])=>`<button class="nv ${A.tab===k?'on':''}" data-t="${k}">${SVG[k]}<span>${l}</span>${k==='inbox'&&badge?`<span class="dot">${badge}</span>`:''}</button>`).join('');
  $('#admNav').querySelectorAll('.nv').forEach(b=>b.onclick=()=>admShow(b.dataset.t));
@@ -382,4 +386,5 @@ $('#cts').onclick=e=>{if(e.target.id==='cts')$('#cts').classList.remove('on')};
 function enter(){const sp=$('#splash');if(!sp)return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)}
 $('#enter').onclick=enter;setTimeout(enter,6500);
 render();loadMembers();
+if(TOKEN)api('admin/members').then(()=>syncAdminBox(true)).catch(()=>{}); /* show the Admin shortcut only while the saved login is still valid */
 </script></body></html>
