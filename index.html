@@ -80,6 +80,21 @@ footer div+div{margin-top:4px}
 .thx{text-align:center;padding:6px 0 4px}.thx h4{font:600 20px 'Playfair Display','Noto Serif Devanagari',serif;color:var(--mar);margin:14px 0 8px;line-height:1.3}.thx p{color:var(--mut);font-size:14.5px}
 .tick{width:72px;height:72px}.tick circle{fill:none;stroke:#1f9d55;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:dr .6s forwards}.tick path{fill:none;stroke:#1f9d55;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .4s .5s forwards}@keyframes dr{to{stroke-dashoffset:0}}
 .okchip{display:inline-block;margin-top:12px;background:#1f9d5522;color:#1f8f4e;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600}
+
+.admapp{position:fixed;inset:0;z-index:70;background:var(--ivory);display:none;flex-direction:column}.admapp.on{display:flex}
+.admside{order:2;display:flex;background:var(--mar);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}.admside .brand{display:none}
+.nv{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:12px;color:#cdbb99;font-size:11.5px;font-weight:500}.nv svg{width:22px;height:22px}.nv.on{background:#ffffff14;color:var(--gold2)}
+.nv .dot{position:absolute;top:2px;left:calc(50% + 8px);margin:0}
+.admmain{order:1;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.admtop{position:sticky;top:0;z-index:2;background:var(--ivory);border-bottom:1px solid var(--line);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admt{font:600 20px 'Playfair Display','Noto Serif Devanagari',serif;color:var(--mar)}.admbtns{display:flex;gap:8px}
+#admBody{padding:16px;max-width:980px;width:100%;margin:0 auto}
+.admapp.locked .admside,.admapp.locked #admOut{display:none}
+.logincard{max-width:380px;margin:36px auto;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 50px -30px #000}.logincard h3{color:var(--mar);margin:10px 0 4px}.lgic{width:54px;height:54px;margin:auto;border-radius:16px;background:var(--mar);color:var(--gold2);display:grid;place-items:center}.lgic svg{width:28px;height:28px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.sc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:2px}.sc b{font:700 30px 'Playfair Display',serif;color:var(--mar)}.sc span{font-size:13px;color:var(--mut)}
+.admh{font:600 16px 'Playfair Display',serif;color:var(--mar);margin:24px 0 10px}.lrow{display:flex;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.seg{display:inline-flex;background:#0000000d;border-radius:99px;padding:3px;margin-bottom:14px}.seg button{padding:7px 16px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--paper);color:var(--mar);box-shadow:0 1px 4px #0002}
+@media(min-width:860px){.admapp{flex-direction:row}.admside{order:0;flex-direction:column;width:232px;padding:22px 12px;gap:6px}.admside .brand{display:flex;align-items:center;gap:10px;color:#fff;font:600 18px 'Playfair Display',serif;padding:2px 10px 20px}.admside .brand small{font:500 11px Poppins;color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;margin-left:2px}.bm{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#1f1300;display:grid;place-items:center;font:700 18px 'Playfair Display',serif}.nv{flex:none;flex-direction:row;gap:12px;padding:11px 14px;font-size:14.5px}.nv .dot{top:50%;left:auto;right:12px;transform:translateY(-50%)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style></head><body>
 
@@ -133,7 +148,10 @@ footer div+div{margin-top:4px}
 
 <nav><button class="on" data-go="home"><i>🏠</i><span data-i="home"></span></button><button data-go="mem"><i>👥</i><span data-i="members"></span></button><button data-go="pres"><i>🙏</i><span data-i="pres"></span></button><button data-join><i>💬</i><span data-i="joinS"></span></button></nav>
 
-<div class="sheet" id="adm"><div class="box wide" role="dialog" aria-modal="true"><div class="row"><h3 style="color:var(--mar)">Admin console</h3><button class="btn g sm" id="admX">Close</button></div><div id="admTabs"></div><div id="admBody"></div></div></div>
+<div class="admapp" id="adm" role="dialog" aria-modal="true" aria-label="Admin dashboard">
+ <aside class="admside"><div class="brand"><span class="bm">M</span>Mauli Group<small>Admin</small></div><div id="admNav" style="display:contents"></div></aside>
+ <div class="admmain"><header class="admtop"><b id="admTitle" class="admt">Admin</b><div class="admbtns"><button class="btn g sm" id="admX">&larr; Site</button><button class="btn g sm" id="admOut">Sign out</button></div></header><div id="admBody"></div></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="cts"><div class="box" role="dialog" aria-modal="true"><h3 data-i="ct" style="color:var(--mar);font-size:22px"></h3><div id="cb"></div></div></div>
 <div class="sheet" id="sh"><div class="box" role="dialog" aria-modal="true"><h3 data-i="join" style="color:var(--mar);font-size:22px"></h3><div id="jb"></div></div></div>
@@ -208,35 +226,72 @@ function joinForm(){$('#jb').innerHTML=`<div class="fld"><label>${tr('fn')}</lab
    set it to your Netlify site URL, e.g. 'https://mauligroup.netlify.app' */
 const API_BASE='';
 const API=API_BASE+'/.netlify/functions/api/';
-let TOKEN='';try{TOKEN=sessionStorage.getItem('mg_tok')||''}catch(e){}
-const A={tab:'members',members:[],requests:[],messages:[],notices:[],open:null,q:'',msg:'',mode:'all',pick:new Set(),key:'',photo:'',timer:0};
+let TOKEN='';try{TOKEN=localStorage.getItem('mg_tok')||''}catch(e){}
+const A={tab:'ov',sub:{inbox:'messages',notices:'send'},members:[],requests:[],messages:[],notices:[],open:null,q:'',msg:'',mode:'all',pick:new Set(),key:'',photo:'',timer:0};
 const fmt=d=>new Date(d).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
 const note=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>e.style.display='none',4500)};
-const adm=$('#adm'),abody=()=>$('#admBody');
+let TARGET=null; /* where the current view draws (admin body or a sub-tab area) */
+const adm=$('#adm'),abody=()=>TARGET||$('#admBody');
 
 async function api(path,opt={}){
  const r=await fetch(API+path,{method:opt.method||'GET',headers:{'content-type':'application/json',...(TOKEN?{authorization:'Bearer '+TOKEN}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
  const j=await r.json().catch(()=>({}));
- if(r.status===401&&TOKEN){TOKEN='';try{sessionStorage.removeItem('mg_tok')}catch(e){}}
+ if(r.status===401&&TOKEN){TOKEN='';try{localStorage.removeItem('mg_tok')}catch(e){}}
  if(!r.ok)throw new Error(j.error||'Request failed');return j}
 async function loadMembers(){try{MEMBERS=await api('members');render()}catch(e){}}
 
-const openAdm=e=>{e.preventDefault();enter();adm.classList.add('on');TOKEN?admShow():admLogin()};$('#admLink2').onclick=openAdm;
+const openAdm=e=>{e.preventDefault();enter();adm.classList.add('on');TOKEN?admShow():admLogin()};
+$('#admLink2').onclick=openAdm;
 $('#admX').onclick=()=>{adm.classList.remove('on');clearInterval(A.timer)};
+$('#admOut').onclick=()=>{TOKEN='';try{localStorage.removeItem('mg_tok')}catch(e){}admLogin()};
+const NAV=[['ov','Overview'],['members','Members'],['inbox','Inbox'],['notices','Notices']];
+const SVG={
+ ov:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+ members:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18 14.8c1.9.6 3.1 2.3 3.5 5.2"/></svg>',
+ inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
+ notices:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 001 1h2l5 4V5L7 9H5a1 1 0 00-1 1z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>'};
 
 function admLogin(msg){
- clearInterval(A.timer);$('#admTabs').innerHTML='';
- abody().innerHTML=`<div class="fld"><label>Admin password</label><input id="ap" type="password" autocomplete="current-password"></div><div class="err" id="ae" role="alert">${esc(msg||'')}</div><button class="btn" id="al">Sign in</button>`;
- const go=async()=>{try{const j=await api('login',{method:'POST',body:{password:$('#ap').value}});TOKEN=j.token;try{sessionStorage.setItem('mg_tok',TOKEN)}catch(e){}admShow()}catch(e){$('#ae').textContent=e.message}};
- $('#al').onclick=go;$('#ap').onkeydown=e=>{if(e.key==='Enter')go()}}
+ clearInterval(A.timer);TARGET=null;adm.classList.add('locked');$('#admNav').innerHTML='';$('#admTitle').textContent='Admin sign in';
+ $('#admBody').innerHTML=`<div class="logincard"><div class="lgic">${SVG.ov.replace(/<rect.*<\/svg>/,'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>')}</div><h3>Welcome back</h3><p class="mut">Sign in to manage Mauli Group.</p><div class="fld" style="text-align:left"><label>Admin password</label><input id="ap" type="password" autocomplete="current-password"></div><div class="err" id="ae" role="alert">${esc(msg||'')}</div><button class="btn" id="al" style="width:100%">Sign in</button><p class="mut" style="margin-top:14px">You stay signed in on this device until you sign out.</p></div>`;
+ const go=async()=>{$('#al').disabled=true;try{const j=await api('login',{method:'POST',body:{password:$('#ap').value}});TOKEN=j.token;try{localStorage.setItem('mg_tok',TOKEN)}catch(e){}admShow('ov')}catch(e){$('#ae').textContent=e.message;$('#al').disabled=false}};
+ $('#al').onclick=go;$('#ap').onkeydown=e=>{if(e.key==='Enter')go()};$('#ap').focus()}
 
 async function admShow(tab){
- if(tab)A.tab=tab;clearInterval(A.timer);
- try{[A.members,A.requests,A.messages]=await Promise.all([api('admin/members'),api('admin/requests'),api('admin/messages')])}
- catch(e){if(!TOKEN)return admLogin('Please sign in again.');abody().innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
- $('#admTabs').innerHTML=[['members','Members'],['requests','Join requests'],['messages','Messages'],['notice','Notice board'],['history','Notice history']].map(([k,l])=>`<button class="${A.tab===k?'on':''}" data-t="${k}">${l}${k==='requests'&&A.requests.length?`<span class="dot">${A.requests.length}</span>`:''}${k==='messages'&&A.messages.filter(x=>!x.read).length?`<span class="dot">${A.messages.filter(x=>!x.read).length}</span>`:''}</button>`).join('')+'<button data-t="out">Sign out</button>';
- $('#admTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='out'){TOKEN='';try{sessionStorage.removeItem('mg_tok')}catch(e){}admLogin()}else admShow(b.dataset.t)});
- ({members:vMembers,requests:vRequests,messages:vMessages,notice:vNotice,history:vHistory})[A.tab]()}
+ const al={messages:['inbox','messages'],requests:['inbox','requests'],notice:['notices','send'],history:['notices','history']};
+ if(al[tab]){A.tab=al[tab][0];A.sub[A.tab]=al[tab][1]}else if(tab)A.tab=tab;
+ clearInterval(A.timer);TARGET=null;
+ try{[A.members,A.requests,A.messages,A.notices]=await Promise.all([api('admin/members'),api('admin/requests'),api('admin/messages'),api('admin/notices')])}
+ catch(e){if(!TOKEN)return admLogin('Please sign in again.');$('#admBody').innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+ adm.classList.remove('locked');
+ const badge=A.messages.filter(x=>!x.read).length+A.requests.length;
+ $('#admNav').innerHTML=NAV.map(([k,l])=>`<button class="nv ${A.tab===k?'on':''}" data-t="${k}">${SVG[k]}<span>${l}</span>${k==='inbox'&&badge?`<span class="dot">${badge}</span>`:''}</button>`).join('');
+ $('#admNav').querySelectorAll('.nv').forEach(b=>b.onclick=()=>admShow(b.dataset.t));
+ $('#admTitle').textContent=NAV.find(n=>n[0]===A.tab)[1];
+ ({ov:vOverview,members:vMembers,inbox:vInbox,notices:vNoticesTab})[A.tab]()}
+
+function seg(items,cur){return `<div class="seg">${items.map(([k,l])=>`<button data-s="${k}" class="${cur===k?'on':''}">${l}</button>`).join('')}</div><div id="sbody"></div>`}
+function vInbox(){
+ const s=A.sub.inbox,un=A.messages.filter(x=>!x.read).length;
+ $('#admBody').innerHTML=seg([['messages','Messages'+(un?` (${un})`:'')],['requests','Join requests'+(A.requests.length?` (${A.requests.length})`:'')]],s);
+ $('#admBody').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{A.sub.inbox=b.dataset.s;vInbox()});
+ TARGET=$('#sbody');(s==='messages'?vMessages:vRequests)()}
+function vNoticesTab(){
+ const s=A.sub.notices;
+ $('#admBody').innerHTML=seg([['send','Send notice'],['history','History']],s);
+ $('#admBody').querySelectorAll('.seg button').forEach(b=>{b.onclick=()=>{clearInterval(A.timer);A.sub.notices=b.dataset.s;vNoticesTab()}});
+ TARGET=$('#sbody');(s==='send'?vNotice:vHistory)()}
+
+function vOverview(){
+ const un=A.messages.filter(x=>!x.read),opt=A.members.filter(m=>m.optIn).length;
+ const card=(n,l,go)=>`<button class="sc" data-go="${go}"><b>${n}</b><span>${l}</span></button>`;
+ const row=(t,s,at)=>`<div class="lrow"><div><b>${esc(t)}</b><small class="mut"> ${esc(s)}</small></div><small class="mut">${fmt(at)}</small></div>`;
+ $('#admBody').innerHTML=`<div class="sgrid">${card(A.members.length,'Members','members')}${card(opt,'Opted in for WhatsApp','members')}${card(un.length,'New messages','messages')}${card(A.requests.length,'Join requests','requests')}${card(A.notices.length,'Notices sent','history')}</div>
+ <h4 class="admh">Quick actions</h4><div class="row" style="justify-content:flex-start"><button class="btn sm" id="qa1">+ Add member</button><button class="btn sm" id="qa2">Send a notice</button><button class="btn g sm" id="qa3">Open inbox</button></div>
+ <h4 class="admh">Latest messages</h4>${A.messages.slice(0,3).map(m=>row(m.name,m.subject,m.at)).join('')||'<p class="mut">No messages yet.</p>'}
+ <h4 class="admh">Latest join requests</h4>${A.requests.slice(0,3).map(r=>row(r.name,r.area,r.at)).join('')||'<p class="mut">No join requests yet.</p>'}`;
+ $('#admBody').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>admShow(b.dataset.go));
+ $('#qa1').onclick=()=>{A.tab='members';vForm(null)};$('#qa2').onclick=()=>admShow('notice');$('#qa3').onclick=()=>admShow('inbox')}
 
 /* ---- members ---- */
 function vMembers(){
@@ -299,7 +354,7 @@ async function vHistory(){
  abody().innerHTML=A.notices.length?A.notices.map(n=>`<div class="nc" data-n="${esc(n.id)}"><small class="mut">${fmt(n.createdAt)} &bull; ${n.mode==='all'?'All members':'Selected members'}${n.status!=='done'?' &bull; Sending...':''}</small><p>${esc(n.message)}</p><div class="chips"><span>Recipients ${n.total}</span><span class="ok">Successful ${n.ok}</span><span>Delivered ${n.delivered}</span><span class="no">Failed ${n.failed}</span>${n.queued?`<span>Pending ${n.queued}</span>`:''}</div>${A.open===n.id?'<div id="det" class="tbl" style="margin-top:10px">Loading...</div>':''}</div>`).join(''):'<p class="mut">No notices published yet.</p>';
  abody().querySelectorAll('.nc').forEach(c=>c.onclick=ev=>{if(ev.target.closest('#det,button'))return;A.open=A.open===c.dataset.n?null:c.dataset.n;vHistory()});
  if(A.open){try{const n=await api('admin/notices/'+A.open),d=$('#det');if(d){d.innerHTML=`<table><tr><th>Member</th><th>Mobile</th><th>Status</th><th>Detail</th></tr>${n.recipients.map(r=>`<tr><td>${esc(r.name)}</td><td>+${esc(r.phone)}</td><td class="${r.state==='failed'?'no':'ok'}">${esc(r.state)}</td><td>${esc(r.error)}</td></tr>`).join('')}</table>${n.failed&&n.status==='done'?'<button class="btn sm" id="rt" style="margin-top:10px">Retry failed</button>':''}`;const rt=$('#rt');if(rt)rt.onclick=async()=>{rt.disabled=true;try{await api(`admin/notices/${n.id}/retry`,{method:'POST'});note('Retrying failed messages');vHistory()}catch(e){note(e.message);rt.disabled=false}}}}catch(e){}}
- if(A.notices.some(n=>n.status!=='done'))A.timer=setInterval(()=>{if(adm.classList.contains('on')&&A.tab==='history')vHistory()},6000)}
+ if(A.notices.some(n=>n.status!=='done'))A.timer=setInterval(()=>{if(adm.classList.contains('on')&&A.tab==='notices'&&A.sub.notices==='history')vHistory()},6000)}
 
 /* shared success screen shown only after the server confirms the submission was saved */
 function thanks(el,onClose){
