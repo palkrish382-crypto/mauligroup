@@ -36,7 +36,7 @@ export const eq = (a, b) => {
   return crypto.timingSafeEqual(x, y);
 };
 export function makeToken() {
-  const p = Buffer.from(JSON.stringify({ exp: Date.now() + 12 * 3600e3 })).toString('base64url');
+  const p = Buffer.from(JSON.stringify({ exp: Date.now() + 180 * 24 * 3600e3 })).toString('base64url');
   return p + '.' + sign(p);
 }
 export function checkToken(t) {
@@ -106,6 +106,68 @@ export async function waSend(to, message) {
     }
   }
   return { ok: false, error: 'Network error' };
+}
+
+/* ---------- SMS: Fast2SMS Quick SMS (no DLT needed), Twilio as backup ---------- */
+async function fast2sms(to, text) {
+  const key = env('FAST2SMS_API_KEY');
+  if (!key) return null;
+  const number = to.startsWith('91') ? to.slice(2) : to;
+  try {
+    const r = await fetch('https://www.fast2sms.com/dev/bulkV2', {
+      method: 'POST',
+      headers: { authorization: key, 'content-type': 'application/json' },
+      body: JSON.stringify({ route: 'q', message: String(text).slice(0, 300), numbers: number }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.return === true) return { ok: true, id: j.request_id };
+    return { ok: false, error: `${j.status_code || r.status}: ${[].concat(j.message || 'Request failed').join(' ')}`.slice(0, 200) };
+  } catch {
+    return { ok: false, error: 'Network error' };
+  }
+}
+async function twilio(to, text) {
+  const sid = env('TWILIO_ACCOUNT_SID'), tok = env('TWILIO_AUTH_TOKEN');
+  const from = env('TWILIO_FROM'), svc = env('TWILIO_MESSAGING_SERVICE_SID');
+  if (!sid || !tok || !(from || svc)) return null;
+  const form = new URLSearchParams({ To: '+' + to, Body: String(text).slice(0, 320) });
+  if (svc) form.set('MessagingServiceSid', svc);
+  else form.set('From', from);
+  try {
+    const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+      method: 'POST',
+      headers: {
+        authorization: 'Basic ' + Buffer.from(`${sid}:${tok}`).toString('base64'),
+        'content-type': 'application/x-www-form-urlencoded',
+      },
+      body: form,
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.sid) return { ok: true, id: j.sid };
+    return { ok: false, error: `${j.code || r.status}: ${j.message || 'Request failed'}`.slice(0, 200) };
+  } catch {
+    return { ok: false, error: 'Network error' };
+  }
+}
+export async function smsSend(to, text) {
+  const f = await fast2sms(to, text);
+  if (f && f.ok) return f;
+  const t = await twilio(to, text);
+  return t || f || { ok: false, error: 'not configured' };
+}
+
+/* ---------- WhatsApp alert through CallMeBot (free, personal use; the receiving number must activate it once) ---------- */
+export async function callmebotSend(to, text) {
+  const key = env('CALLMEBOT_API_KEY');
+  if (!key) return { ok: false, error: 'not configured' };
+  try {
+    const r = await fetch(
+      `https://api.callmebot.com/whatsapp.php?phone=%2B${to}&text=${encodeURIComponent(String(text).slice(0, 900))}&apikey=${encodeURIComponent(key)}`
+    );
+    return r.ok ? { ok: true } : { ok: false, error: `${r.status}: CallMeBot rejected the request` };
+  } catch {
+    return { ok: false, error: 'Network error' };
+  }
 }
 
 /* ---------- notice delivery (runs inside the background function) ---------- */
