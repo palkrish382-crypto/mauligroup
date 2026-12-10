@@ -95,8 +95,10 @@ footer div+div{margin-top:4px}
 .logincard{max-width:380px;margin:36px auto;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 50px -30px #000}.logincard h3{color:var(--mar);margin:10px 0 4px}.lgic{width:54px;height:54px;margin:auto;border-radius:16px;background:var(--mar);color:var(--gold2);display:grid;place-items:center}.lgic svg{width:28px;height:28px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.sc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:2px}.sc b{font:700 30px 'Playfair Display',serif;color:var(--mar)}.sc span{font-size:13px;color:var(--mut)}
 .admh{font:600 16px 'Playfair Display',serif;color:var(--mar);margin:24px 0 10px}.lrow{display:flex;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.warnbox{background:#fff3cd;border:1px solid #f0c36d;color:#5c4400;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}.warnbox code{word-break:break-word}.rr{padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .seg{display:inline-flex;background:#0000000d;border-radius:99px;padding:3px;margin-bottom:14px}.seg button{padding:7px 16px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--paper);color:var(--mar);box-shadow:0 1px 4px #0002}
 @media(min-width:860px){.admapp{flex-direction:row}.admside{order:0;flex-direction:column;width:232px;padding:22px 12px;gap:6px}.admside .brand{display:flex;align-items:center;gap:10px;color:#fff;font:600 18px 'Playfair Display',serif;padding:2px 10px 20px}.admside .brand small{font:500 11px Poppins;color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;margin-left:2px}.bm{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#1f1300;display:grid;place-items:center;font:700 18px 'Playfair Display',serif}.nv{flex:none;flex-direction:row;gap:12px;padding:11px 14px;font-size:14.5px}.nv .dot{top:50%;left:auto;right:12px;transform:translateY(-50%)}}
+#det table td,#det table th{white-space:normal;word-break:break-word}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style></head><body>
 
@@ -232,7 +234,7 @@ function joinForm(){$('#jb').innerHTML=`<div class="fld"><label>${tr('fn')}</lab
 const API_BASE='';
 const API=API_BASE+'/.netlify/functions/api/';
 let TOKEN='';try{TOKEN=localStorage.getItem('mg_tok')||''}catch(e){}
-const A={tab:'ov',sub:{inbox:'messages',notices:'send'},members:[],requests:[],messages:[],notices:[],open:null,q:'',msg:'',mode:'all',pick:new Set(),key:'',photo:'',timer:0};
+const A={status:{ready:true,missing:[]},tab:'ov',sub:{inbox:'messages',notices:'send'},members:[],requests:[],messages:[],notices:[],open:null,q:'',msg:'',mode:'all',pick:new Set(),key:'',photo:'',timer:0};
 const fmt=d=>new Date(d).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
 const note=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>e.style.display='none',4500)};
 let TARGET=null; /* where the current view draws (admin body or a sub-tab area) */
@@ -270,7 +272,7 @@ async function admShow(tab){
  const al={messages:['inbox','messages'],requests:['inbox','requests'],notice:['notices','send'],history:['notices','history']};
  if(al[tab]){A.tab=al[tab][0];A.sub[A.tab]=al[tab][1]}else if(tab)A.tab=tab;
  clearInterval(A.timer);TARGET=null;
- try{[A.members,A.requests,A.messages,A.notices]=await Promise.all([api('admin/members'),api('admin/requests'),api('admin/messages'),api('admin/notices')])}
+ try{[A.members,A.requests,A.messages,A.notices,A.status]=await Promise.all([api('admin/members'),api('admin/requests'),api('admin/messages'),api('admin/notices'),api('admin/status').catch(()=>({ready:true,missing:[]}))])}
  catch(e){if(!TOKEN)return admLogin('Please sign in again.');$('#admBody').innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
  adm.classList.remove('locked');syncAdminBox(true);
  const badge=A.messages.filter(x=>!x.read).length+A.requests.length;
@@ -342,10 +344,18 @@ function vMessages(){
 /* ---- notice board ---- */
 function vNotice(){
  const el=A.members.filter(m=>m.optIn);
- abody().innerHTML=`<label class="mut">Notice message (sent exactly as typed)</label><textarea id="nm" rows="7" maxlength="900" placeholder="Type your notice or announcement here">${esc(A.msg)}</textarea><div class="mut"><span id="nc">${A.msg.length}</span>/900</div><div class="row" style="justify-content:flex-start;margin:10px 0"><label><input type="radio" name="md" value="all" ${A.mode==='all'?'checked':''}> All opted-in members (${el.length})</label><label><input type="radio" name="md" value="selected" ${A.mode==='selected'?'checked':''}> Selected members</label></div><div id="pk" class="pick" style="display:${A.mode==='selected'?'block':'none'}">${el.map(m=>`<label><input type="checkbox" data-p="${esc(m.id)}" ${A.pick.has(m.id)?'checked':''}> ${esc(m.name)} <small class="mut">+${esc(m.phone)}</small></label>`).join('')||'<span class="mut">No opted-in members yet.</span>'}</div><div class="err" id="ne" role="alert"></div><button class="btn" id="ns">Publish &amp; Send WhatsApp</button>`;
+ abody().innerHTML=(A.status.ready?'':`<div class="warnbox"><b>WhatsApp is not set up yet</b><br>Notices cannot be delivered until these are added in Netlify (Environment variables): <code>${esc(A.status.missing.join(', '))}</code>. Your members and notice text are safe. Until then, use <b>Send manually</b> below.</div>`)+`<label class="mut">Notice message (sent exactly as typed)</label><textarea id="nm" rows="7" maxlength="900" placeholder="Type your notice or announcement here">${esc(A.msg)}</textarea><div class="mut"><span id="nc">${A.msg.length}</span>/900</div><div class="row" style="justify-content:flex-start;margin:10px 0"><label><input type="radio" name="md" value="all" ${A.mode==='all'?'checked':''}> All opted-in members (${el.length})</label><label><input type="radio" name="md" value="selected" ${A.mode==='selected'?'checked':''}> Selected members</label></div><div id="pk" class="pick" style="display:${A.mode==='selected'?'block':'none'}">${el.map(m=>`<label><input type="checkbox" data-p="${esc(m.id)}" ${A.pick.has(m.id)?'checked':''}> ${esc(m.name)} <small class="mut">+${esc(m.phone)}</small></label>`).join('')||'<span class="mut">No opted-in members yet.</span>'}</div><div class="err" id="ne" role="alert"></div><button class="btn" id="ns" ${A.status.ready?'':'disabled'}>Publish &amp; Send WhatsApp</button>${A.status.ready?'':'<button class="btn" id="nman" style="margin-left:8px">Send manually on WhatsApp</button><div id="mlist"></div>'}`;
  $('#nm').oninput=e=>{A.msg=e.target.value;$('#nc').textContent=A.msg.length};
  abody().querySelectorAll('[name=md]').forEach(r=>r.onchange=()=>{A.mode=r.value;$('#pk').style.display=A.mode==='selected'?'block':'none'});
  abody().querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>c.checked?A.pick.add(c.dataset.p):A.pick.delete(c.dataset.p));
+ const man=$('#nman');
+ if(man)man.onclick=()=>{ /* works without any API: one tap per member opens WhatsApp with the notice ready */
+  if(!A.msg.trim())return $('#ne').textContent='Write a notice first.';
+  const L=A.mode==='all'?el:el.filter(m=>A.pick.has(m.id));
+  if(!L.length)return $('#ne').textContent='No recipients selected.';
+  $('#ne').textContent='';
+  $('#mlist').innerHTML=`<p class="mut" style="margin:14px 0 8px">Tap Send for each member. WhatsApp opens with your notice ready; tap Send there, then come back.</p>`+L.map(m=>`<div class="lrow"><div><b>${esc(m.name)}</b><small class="mut"> +${esc(m.phone)}</small></div><a class="btn sm" data-mm target="_blank" rel="noopener" style="text-decoration:none" href="https://wa.me/${esc(m.phone)}?text=${encodeURIComponent(A.msg.trim())}">Send</a></div>`).join('');
+  $('#mlist').querySelectorAll('[data-mm]').forEach(a=>a.addEventListener('click',()=>{a.innerHTML='Sent &#10003;';a.classList.add('g')}))};
  $('#ns').onclick=async()=>{
   const n=A.mode==='all'?el.length:A.pick.size;
   if(!A.msg.trim())return $('#ne').textContent='Write a notice first.';
@@ -360,9 +370,9 @@ function vNotice(){
 async function vHistory(){
  clearInterval(A.timer);
  try{A.notices=await api('admin/notices')}catch(e){abody().innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
- abody().innerHTML=A.notices.length?A.notices.map(n=>`<div class="nc" data-n="${esc(n.id)}"><small class="mut">${fmt(n.createdAt)} &bull; ${n.mode==='all'?'All members':'Selected members'}${n.status!=='done'?' &bull; Sending...':''}</small><p>${esc(n.message)}</p><div class="chips"><span>Recipients ${n.total}</span><span class="ok">Successful ${n.ok}</span><span>Delivered ${n.delivered}</span><span class="no">Failed ${n.failed}</span>${n.queued?`<span>Pending ${n.queued}</span>`:''}</div>${A.open===n.id?'<div id="det" class="tbl" style="margin-top:10px">Loading...</div>':''}</div>`).join(''):'<p class="mut">No notices published yet.</p>';
+ abody().innerHTML=A.notices.length?A.notices.map(n=>`<div class="nc" data-n="${esc(n.id)}"><small class="mut">${fmt(n.createdAt)} &bull; ${n.mode==='all'?'All members':'Selected members'}${n.status!=='done'?' &bull; Sending...':''}</small><p>${esc(n.message)}</p><div class="chips"><span>Recipients ${n.total}</span><span class="ok">Successful ${n.ok}</span><span>Delivered ${n.delivered}</span><span class="no">Failed ${n.failed}</span>${n.queued?`<span>Pending ${n.queued}</span>`:''}</div>${A.open===n.id?'<div id="det" style="margin-top:10px">Loading...</div>':''}</div>`).join(''):'<p class="mut">No notices published yet.</p>';
  abody().querySelectorAll('.nc').forEach(c=>c.onclick=ev=>{if(ev.target.closest('#det,button'))return;A.open=A.open===c.dataset.n?null:c.dataset.n;vHistory()});
- if(A.open){try{const n=await api('admin/notices/'+A.open),d=$('#det');if(d){d.innerHTML=`<table><tr><th>Member</th><th>Mobile</th><th>Status</th><th>Detail</th></tr>${n.recipients.map(r=>`<tr><td>${esc(r.name)}</td><td>+${esc(r.phone)}</td><td class="${r.state==='failed'?'no':'ok'}">${esc(r.state)}</td><td>${esc(r.error)}</td></tr>`).join('')}</table>${n.failed&&n.status==='done'?'<button class="btn sm" id="rt" style="margin-top:10px">Retry failed</button>':''}`;const rt=$('#rt');if(rt)rt.onclick=async()=>{rt.disabled=true;try{await api(`admin/notices/${n.id}/retry`,{method:'POST'});note('Retrying failed messages');vHistory()}catch(e){note(e.message);rt.disabled=false}}}}catch(e){}}
+ if(A.open){try{const n=await api('admin/notices/'+A.open),d=$('#det');if(d){d.innerHTML=n.recipients.map(r=>`<div class="rr"><div><b>${esc(r.name)}</b> <small class="mut">+${esc(r.phone)}</small></div><div><span class="${r.state==='failed'?'no':'ok'}">${esc(r.state)}</span>${r.error?` <small class="mut">${esc(r.error)}</small>`:''}</div></div>`).join('')+`${n.failed&&n.status!=='sending'?'<button class="btn sm" id="rt" style="margin-top:10px">Retry failed</button>':''}`;const rt=$('#rt');if(rt)rt.onclick=async()=>{rt.disabled=true;try{await api(`admin/notices/${n.id}/retry`,{method:'POST'});note('Retrying failed messages');vHistory()}catch(e){note(e.message);rt.disabled=false}}}}catch(e){}}
  if(A.notices.some(n=>n.status!=='done'))A.timer=setInterval(()=>{if(adm.classList.contains('on')&&A.tab==='notices'&&A.sub.notices==='history')vHistory()},6000)}
 
 /* shared success screen shown only after the server confirms the submission was saved */
