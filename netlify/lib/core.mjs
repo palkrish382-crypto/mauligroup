@@ -61,6 +61,12 @@ export function normPhone(raw) {
 }
 
 /* ---------- WhatsApp Cloud API ---------- */
+// Names of the Netlify variables that are still missing for official WhatsApp sending (empty list = ready).
+export function waMissing() {
+  const miss = ['WHATSAPP_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID'].filter((k) => !env(k));
+  if ((env('WHATSAPP_SEND_MODE') || 'template') !== 'text' && !env('WHATSAPP_TEMPLATE_NAME')) miss.push('WHATSAPP_TEMPLATE_NAME');
+  return miss;
+}
 // Template parameters cannot contain new lines, tabs or 4+ consecutive spaces.
 export const clean = (m) =>
   String(m).replace(/\t+/g, ' ').replace(/\s*\n+\s*/g, ' | ').replace(/ {4,}/g, '   ').trim();
