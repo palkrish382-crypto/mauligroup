@@ -1,7 +1,7 @@
 // Mauli Group API: members, join requests, notices, WhatsApp webhook.
 import crypto from 'node:crypto';
 import {
-  db, blobs, J, cors, env, sleep, eq, makeToken, checkToken, sigFor, normPhone, counts, waSend, smsSend, callmebotSend,
+  db, blobs, J, cors, env, sleep, eq, makeToken, checkToken, sigFor, normPhone, counts, waSend, smsSend, callmebotSend, waMissing,
 } from '../lib/core.mjs';
 
 const bad = (m, s = 400) => J({ error: m }, s);
@@ -194,6 +194,7 @@ export default async (req) => {
     if (seg[0] !== 'admin') return bad('Not found', 404);
     if (!checkToken((req.headers.get('authorization') || '').replace(/^Bearer /, ''))) return bad('Please sign in again', 401);
 
+    if (seg[1] === 'status' && M === 'GET') { const missing = waMissing(); return J({ ready: !missing.length, missing }); }
     if (seg[1] === 'test-alert' && M === 'POST')
       return J(await notifyAdmin('Mauli Group test alert: your WhatsApp alerts are working.', 'Mauli Group test alert: your SMS alerts are working.'));
 
@@ -269,6 +270,8 @@ export default async (req) => {
         const b = await readBody(req);
         const message = String(b.message || '').trim();
         if (!message || message.length > 900) return bad('Write a notice of up to 900 characters');
+        const missing = waMissing();
+        if (missing.length) return bad('WhatsApp is not set up yet. Add these in Netlify: ' + missing.join(', '));
         const key = trim(b.key, 80);
         const keys = await db.get('notice-keys', {});
         if (key && keys[key]) return J({ id: keys[key], duplicate: true });
